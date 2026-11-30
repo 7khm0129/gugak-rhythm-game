@@ -69,8 +69,7 @@ const metronome = new Metronome();
 const keysound = new KeysoundPlayer();
 const applyKeysoundSettings = (s) => { keysound.setEnabled(s.keysoundEnabled); keysound.setVolume(s.keysoundVolume); };
 applyKeysoundSettings(settings.get());
-settings.onChange(applyKeysoundSettings);
-const laneLabels = () => settings.get().laneKeys.map(keyCodeLabel);
+settings.onChange(applyKeysoundSettings);const laneLabels = () => settings.get().laneKeys.map(keyCodeLabel);
 const zoom = () => ZOOM_STEPS[ui.zoomIndex];
 
 // ---------- 화면 요소 ----------
@@ -83,6 +82,9 @@ const playback = new EditorPlayback($('video-frame'), {
   onChange: () => { refreshControls(); scheduleSave(); },
   onError: (code) => setMessage(`이 영상은 사이트에서 재생할 수 없습니다 (오류 ${code}: ${describeYoutubeError(code)})`, true),
 });
+// 노래 소리(영상 음량)도 게임과 같은 설정을 쓴다 (SPEC 4.4)
+playback.setMusicVolume(settings.get().musicVolume);
+settings.onChange((s) => playback.setMusicVolume(s.musicVolume));
 
 function setMessage(text, isError = false) {
   const el = $('message');

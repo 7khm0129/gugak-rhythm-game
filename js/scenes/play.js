@@ -70,7 +70,14 @@ export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) 
   const holdCountEl = h('strong', {}, '0');
   const keyHelpEl = h('p', { class: 'key-help' }, keyHelpText());
   // 설정에서 키 배치를 바꾸면 안내 문구도 바로 바꾼다 (레인 아래 키 이름은 매 프레임 다시 그림)
-  const stopSettingsWatch = ctx.settings.onChange(() => { keyHelpEl.textContent = keyHelpText(); });
+  // 노래 소리(SPEC 4.4)도 설정이 바뀌면 바로 영상에 반영 (일시정지 메뉴에서 바꿔도)
+  const stopSettingsWatch = ctx.settings.onChange((s) => {
+    keyHelpEl.textContent = keyHelpText();
+    applyMusicVolume(s.musicVolume);
+  });
+  function applyMusicVolume(volume) {
+    try { player?.setVolume?.(volume); } catch { /* 플레이어 준비 전 */ }
+  }
   const rateButtons = EDITOR_RATES.map((rate) => h('button', {
     type: 'button',
     class: `btn btn-rate ${rate === 1 ? 'is-active' : ''}`,
@@ -376,6 +383,7 @@ export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) 
     iframe.setAttribute('tabindex', '-1');   // Tab 키로 iframe에 들어가지 않게
     iframe.setAttribute('title', `${stage.song.title} 영상`);
     clock = new YoutubeClock(player);
+    applyMusicVolume(ctx.settings.get().musicVolume);   // 노래 소리 설정 적용
     phase = 'waiting';
     setStatus('영상 준비 중…');
     player.playVideo();

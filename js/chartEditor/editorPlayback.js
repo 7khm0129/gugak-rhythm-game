@@ -49,9 +49,16 @@ export class EditorPlayback {
     });
   }
 
+  // 노래 소리(영상 음량) 0~100. 플레이어가 준비되기 전에 정해도 준비되면 적용한다.
+  setMusicVolume(volume) {
+    this.musicVolume = volume;
+    try { if (this.ready) this.player.setVolume(volume); } catch { /* 무시 */ }
+  }
+
   handleReady() {
     this.ready = true;
     this.clock = new YoutubeClock(this.player);
+    if (this.musicVolume != null) this.player.setVolume(this.musicVolume);
     this.player.getIframe().setAttribute('tabindex', '-1');
     if (this.cursor > 0) this.player.seekTo(this.cursor, true);
     this.onChange?.();
