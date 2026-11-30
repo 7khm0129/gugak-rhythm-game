@@ -63,6 +63,20 @@ export function normalizeChart(json, laneCount = 6) {
   return {
     stageId: json?.stageId,
     offsetMs: Number(json?.offsetMs) || 0,
+    section: normalizeSection(json?.section),
     notes,
   };
+}
+
+// 재생 구간 { startSec, endSec } (SPEC 4.5, 선택 항목). 올바르지 않으면 null.
+// 둘 중 하나만 있어도 된다 (없는 쪽은 영상 처음/끝).
+export function normalizeSection(section) {
+  if (!section || typeof section !== 'object') return null;
+  const start = Number(section.startSec);
+  const end = Number(section.endSec);
+  const startSec = Number.isFinite(start) && start >= 0 ? start : null;
+  const endSec = Number.isFinite(end) && end > 0 ? end : null;
+  if (startSec == null && endSec == null) return null;
+  if (startSec != null && endSec != null && endSec <= startSec) return null;
+  return { startSec, endSec };
 }

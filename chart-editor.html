@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>채보 편집기 · 국악 리듬게임</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chart-editor.css">
+</head>
+<body class="chart-editor">
+  <!-- 채보 만드는 사이트 (SPEC 4.8). 게임 메인 화면에는 링크를 걸지 않는다. -->
+  <header class="ce-header">
+    <h1>채보 편집기</h1>
+    <div class="ce-file">
+      <button type="button" class="btn" id="btn-open">채보 파일 열기</button>
+      <input type="file" id="file-input" accept=".json,application/json" hidden>
+      <label class="ce-stage">스테이지
+        <select id="stage-select"></select>
+      </label>
+      <span id="file-info" class="muted"></span>
+    </div>
+    <div class="ce-header-actions">
+      <button type="button" class="btn" id="btn-settings">설정</button>
+      <button type="button" class="btn btn-primary" id="btn-download" disabled>완성 채보 다운로드</button>
+    </div>
+  </header>
+
+  <main class="ce-layout">
+    <!-- 낙하 화면: 재생 중에는 미리보기, 일시정지 중에는 편집 화면 -->
+    <section class="lane-panel ce-lanes" id="lane-panel">
+      <canvas id="lane-canvas" class="lane-canvas" tabindex="0" aria-label="채보 낙하 화면"></canvas>
+      <div class="ce-banner" id="banner" hidden></div>
+      <div class="ce-empty" id="empty-state">
+        <p><strong>채보 파일을 열거나 여기로 끌어다 놓으세요.</strong></p>
+        <p class="muted">채보 초안(<code>{stageId}.json</code>)과 녹화 파일(<code>{stageId}-beats.json</code>)을 열 수 있습니다.<br>빈 채보로 시작하려면 위에서 스테이지를 고르세요.</p>
+      </div>
+    </section>
+
+    <aside class="ce-side">
+      <!-- 유튜브 영상 패널: 최소 200×200, 가리지 않음 (SPEC 4.4) -->
+      <div class="video-frame" id="video-frame"><div class="yt-host"></div></div>
+
+      <div class="ce-transport">
+        <button type="button" class="btn btn-primary" id="btn-play">▶ 재생</button>
+        <span class="ce-time" id="time-text">0.000 / 0.000</span>
+        <span class="ce-group" id="rate-buttons"></span>
+      </div>
+
+      <div class="ce-progress" id="progress" title="드래그해서 이동">
+        <div class="ce-progress-section" id="progress-section"></div>
+        <div class="ce-progress-loop" id="progress-loop"></div>
+        <div class="ce-progress-fill" id="progress-fill"></div>
+        <div class="ce-progress-head" id="progress-head"></div>
+      </div>
+
+      <div class="ce-row">
+        <span class="ce-label">구간 반복</span>
+        <button type="button" class="btn btn-small" id="btn-loop-a">A = 현재</button>
+        <button type="button" class="btn btn-small" id="btn-loop-b">B = 현재</button>
+        <button type="button" class="btn btn-small" id="btn-loop-clear">반복 해제</button>
+        <span class="muted" id="loop-text">꺼짐</span>
+      </div>
+
+      <div class="ce-row">
+        <span class="ce-label">편집 대상</span>
+        <span class="ce-group" id="target-buttons"></span>
+        <span class="ce-label">스냅</span>
+        <button type="button" class="btn btn-small" id="btn-snap">켜짐</button>
+        <span class="ce-group" id="division-buttons"></span>
+      </div>
+
+      <div class="ce-row">
+        <span class="ce-label">구간</span>
+        <button type="button" class="btn btn-small" id="btn-section-start">시작 = 현재 ([)</button>
+        <button type="button" class="btn btn-small" id="btn-section-end">끝 = 현재 (])</button>
+        <button type="button" class="btn btn-small" id="btn-section-clear">구간 지우기</button>
+        <span class="muted" id="section-text">없음 (영상 전체)</span>
+      </div>
+
+      <div class="ce-row">
+        <span class="ce-label">보기</span>
+        <button type="button" class="btn btn-small" id="btn-zoom-out">축소 −</button>
+        <button type="button" class="btn btn-small" id="btn-zoom-in">확대 +</button>
+        <button type="button" class="btn btn-small" id="btn-undo">되돌리기</button>
+        <button type="button" class="btn btn-small" id="btn-redo">다시 하기</button>
+        <button type="button" class="btn" id="btn-test">테스트 플레이 (T)</button>
+      </div>
+
+      <p class="ce-stats" id="stats-text"></p>
+      <p class="ce-message" id="message" role="status"></p>
+
+      <details class="ce-help" open>
+        <summary>단축키</summary>
+        <dl>
+          <dt>Space</dt><dd>재생 / 일시정지 (테스트 중이면 끝내기)</dd>
+          <dt>휠, ↑ ↓</dt><dd>시간 이동 (스냅 켜짐: 격자 한 칸, Shift: 1초)</dd>
+          <dt>클릭</dt><dd>노트 추가 · 드래그: 이동 / 범위 선택</dd>
+          <dt>우클릭</dt><dd>노트(또는 박) 삭제</dd>
+          <dt>롱노트 끝 드래그</dt><dd>길이 조절</dd>
+          <dt>H</dt><dd>선택한 노트 tap ↔ hold</dd>
+          <dt>← →</dt><dd>선택한 노트 레인 이동</dd>
+          <dt>Delete</dt><dd>선택한 노트 삭제</dd>
+          <dt>Ctrl+A / C / V</dt><dd>전체 선택 / 복사 / 현재 위치에 붙여넣기</dd>
+          <dt>Ctrl+Z / Ctrl+Y</dt><dd>되돌리기 / 다시 하기</dd>
+          <dt>B</dt><dd>현재 위치에 박 추가</dd>
+          <dt>[ ]</dt><dd>구간 시작 / 끝을 현재 위치로</dd>
+          <dt>T</dt><dd>테스트 플레이 (2초 전부터)</dd>
+          <dt>Esc</dt><dd>선택 해제 / 테스트 끝내기</dd>
+          <dt id="help-lane-keys">레인 키</dt><dd>재생 중 누르면 노트 추가 (0.25초 이상: hold)</dd>
+        </dl>
+      </details>
+    </aside>
+  </main>
+
+  <!-- 이어서 하기 / 스테이지 선택 등 대화 상자 -->
+  <div class="settings-overlay is-fixed" id="dialog" hidden>
+    <div class="settings-panel" id="dialog-body"></div>
+  </div>
+
+  <script type="module" src="js/chartEditor/main.js"></script>
+</body>
+</html>

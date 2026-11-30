@@ -1,0 +1,103 @@
+// 채보 파일 읽기·쓰기 (SPEC 4.5, 4.7)
+// 읽을 수 있는 형식
+//   1) 채보 형식: { stageId, version, offsetMs, section, beats, notes }  (초안·완성 채보)
+//   2) 녹화 파일 형식: { stageId, playbackRate, beats, notes }  ({stageId}-beats.json)
+//      - beats가 숫자 배열인 예전 녹화 파일(#4)과 { t } / { t, dur } 객체 배열(#6 이후) 모두 지원
+//      - notes에 chord(레인 배열)가 있는 예전 녹화 파일도 지원
+// 편집기 안에서는 chord를 레인별 tap으로 펼쳐서 다루고, 저장할 때 같은 시각의 tap을 다시 chord로 묶는다.
+
+import { normalizeSection } from '../engine/chart.js';
+
+export const LANE_COUNT = 6;
+const round3 = (x) => Math.round(x * 1000) / 1000;
+const isValidLane = (lane) => Number.isInteger(lane) && lane >= 0 && lane < LANE_COUNT;
+
+// 파일 JSON → 편집기용 데이터 (id는 아직 없음)
+export function parseChartFile(json) {
+  if (!json || typeof json !== 'object' || !Array.isArray(json.notes) && !Array.isArray(json.beats)) {
+    throw new Error('채보 파일 형식이 아닙니다. (notes 또는 beats가 없음)');
+  }
+  const isRecording = 'playbackRate' in json && !('version' in json);
+
+  const beats = [];
+  for (const raw of json.beats || []) {
+    const t = Number(typeof raw === 'number' ? raw : raw?.t);
+    if (!Number.isFinite(t)) continue;
+    const dur = Number(raw?.dur);
+    beats.push(Number.isFinite(dur) && dur > 0 ? { t, dur } : { t });
+  }
+
+  const notes = [];
+  for (const raw of json.notes || []) {
+    const t = Number(raw?.t);
+    if (!Number.isFinite(t)) continue;
+    if (raw.type === 'chord' || Array.isArray(raw.lane)) {
+      const lanes = Array.isArray(raw.lane) ? raw.lane : [raw.lane];
+      for (const lane of new Set(lanes)) if (isValidLane(lane)) notes.push({ t, lane, type: 'tap' });
+      continue;
+    }
+    if (!isValidLane(raw.lane)) continue;
+    const dur = Number(raw.dur);
+    notes.push(raw.type === 'hold' && Number.isFinite(dur) && dur > 0
+      ? { t, lane: raw.lane, type: 'hold', dur }
+      : { t, lane: raw.lane, type: 'tap' });
+  }
+
+  return {
+    sourceFormat: isRecording ? 'recording' : 'chart',
+    stageId: typeof json.stageId === 'string' ? json.stageId : null,
+    version: Number.isInteger(json.version) && json.version >= 0 ? json.version : 0,
+    offsetMs: Number(json.offsetMs) || 0,
+    section: normalizeSection(json.section),
+    beats,
+    notes,
+  };
+}
+
+// 편집기 데이터 → SPEC 4.5 형식 (notes 시간순, 같은 시각의 tap 여러 개는 chord로 묶음)
+export function serializeChart({ stageId, version, offsetMs, section, beats, notes }) {
+  const out = { stageId, version, offsetMs: offsetMs || 0 };
+  if (section && (section.startSec != null || section.endSec != null)) {
+    out.section = {};
+    if (section.startSec != null) out.section.startSec = round3(section.startSec);
+    if (section.endSec != null) out.section.endSec = round3(section.endSec);
+  }
+  if (beats.length) {
+    out.beats = [...beats].sort((a, b) => a.t - b.t)
+      .map((b) => (b.dur ? { t: round3(b.t), dur: round3(b.dur) } : { t: round3(b.t) }));
+  }
+
+  // 같은 시각(1ms 단위)의 tap을 모아 chord로 만든다
+  const tapsByTime = new Map();
+  const result = [];
+  for (const n of notes) {
+    const t = round3(n.t);
+    if (n.type === 'hold') {
+      result.push({ t, lane: n.lane, type: 'hold', dur: round3(n.dur) });
+    } else {
+      if (!tapsByTime.has(t)) tapsByTime.set(t, new Set());
+      tapsByTime.get(t).add(n.lane);
+    }
+  }
+  for (const [t, laneSet] of tapsByTime) {
+    const lanes = [...laneSet].sort((a, b) => a - b);
+    result.push(lanes.length > 1 ? { t, lane: lanes, type: 'chord' } : { t, lane: lanes[0], type: 'tap' });
+  }
+  const firstLane = (n) => (Array.isArray(n.lane) ? n.lane[0] : n.lane);
+  result.sort((a, b) => a.t - b.t || firstLane(a) - firstLane(b));
+  out.notes = result;
+  return out;
+}
+
+// 브라우저 다운로드
+export function downloadJson(fileName, data) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

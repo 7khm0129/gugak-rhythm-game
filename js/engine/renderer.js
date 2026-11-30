@@ -4,7 +4,8 @@
 // 소리는 내지 않고 시각 효과만 낸다(SPEC 4.6): 레인 빛남, 판정 글자, 타격 이펙트.
 
 export const LANE_COUNT = 6;
-const BASE_SCROLL_PX_PER_SEC = 520;   // 스크롤 속도 ×1.0일 때 초당 이동 거리
+export const BASE_SCROLL_PX_PER_SEC = 520;   // 스크롤 속도 ×1.0일 때 초당 이동 거리
+export const JUDGE_COLORS = { PERFECT: '#ffe28a', GREAT: '#8fd6a2', GOOD: '#8fb8e6', MISS: '#e0707a' };
 const JUDGE_TEXT_MS = 450;
 const LANE_FLASH_MS = 160;
 const HIT_EFFECT_MS = 280;   // 타격 이펙트 지속 시간
@@ -21,7 +22,7 @@ const COLORS = {
   missed: 'rgba(160, 150, 140, 0.35)',
   keyText: '#f3ece1',
   subText: '#b3a796',
-  judge: { PERFECT: '#ffe28a', GREAT: '#8fd6a2', GOOD: '#8fb8e6', MISS: '#e0707a' },
+  judge: JUDGE_COLORS,
 };
 
 // 캔버스 크기에 맞춰 레인 위치를 계산한다.
@@ -44,6 +45,8 @@ export function computeLaneLayout(width, height) {
 // 한 프레임 그리기
 // state: { gameTime, notes, pressed[], flashAt[], keys[], hitEffects[], judge, scrollSpeed, progress }
 // hitEffects: [{ lane, atPerf, name }] — name은 판정 이름(없으면 기본 색)
+// underlay / overlay (선택): (g, layout, pxPerSec) => void
+//   채보 편집기가 노트 아래(박 격자)와 위(선택 표시 등)에 덧그릴 때 쓴다. 게임은 쓰지 않는다.
 export function drawPlayFrame(g, layout, state) {
   const { width, height, laneWidth, laneX, judgeY } = layout;
   const nowPerf = performance.now();
@@ -70,6 +73,8 @@ export function drawPlayFrame(g, layout, state) {
       g.fillRect(x, judgeY - 260, laneWidth, 260);
     }
   }
+
+  state.underlay?.(g, layout, pxPerSec);
 
   // 노트
   if (state.notes) drawNotes(g, layout, state.notes, state.gameTime, pxPerSec);
@@ -144,6 +149,8 @@ export function drawPlayFrame(g, layout, state) {
     g.fillStyle = COLORS.judgeLine;
     g.fillRect(0, 0, width * Math.min(1, Math.max(0, state.progress)), 4);
   }
+
+  state.overlay?.(g, layout, pxPerSec);
 }
 
 // 노트 낙하: y = 판정선 - (노트 시각 - 지금 시각) × 초당 이동 거리

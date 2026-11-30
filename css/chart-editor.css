@@ -1,0 +1,81 @@
+/* 채보 편집기 (chart-editor.html) 전용 스타일. 기본 색·버튼은 style.css를 따른다. */
+
+body.chart-editor { height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+body.chart-editor.is-dragging::after {
+  content: '여기에 놓으면 채보 파일을 엽니다';
+  position: fixed; inset: 12px; z-index: 50; border: 3px dashed var(--accent); border-radius: 16px;
+  display: grid; place-items: center; background: rgba(20, 17, 15, .85); color: var(--accent);
+  font-size: 1.4rem; font-weight: 800; pointer-events: none;
+}
+
+.ce-header {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--panel);
+}
+.ce-header h1 { font-size: 1.2rem; margin: 0; }
+.ce-file { display: flex; align-items: center; gap: 10px; flex: 1; flex-wrap: wrap; }
+.ce-stage { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.ce-stage select {
+  font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 8px; padding: .35em .6em; max-width: 320px;
+}
+.ce-header-actions { display: flex; gap: 8px; }
+
+.ce-layout { flex: 1; min-height: 0; display: flex; gap: 20px; padding: 14px 20px; }
+.ce-lanes { flex: 0 1 520px; min-width: 360px; height: 100%; }
+.ce-lanes .lane-canvas { cursor: crosshair; }
+.ce-side {
+  flex: 1 1 520px; max-width: 780px; min-width: 480px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px; padding-right: 4px;
+}
+/* 유튜브 영상 패널: 최소 480×270 (SPEC 4.4) */
+.ce-side .video-frame { flex: 0 0 auto; }
+
+.ce-empty {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 24px; background: rgba(18, 15, 13, .82); pointer-events: none;
+}
+.ce-empty[hidden] { display: none; }
+.ce-empty code { color: var(--accent); }
+.ce-banner {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  background: #3b2a12; border: 2px solid var(--accent); color: var(--accent);
+  padding: 6px 16px; border-radius: 999px; font-weight: 800; white-space: nowrap; pointer-events: none;
+}
+.ce-banner[hidden] { display: none; }
+
+.ce-transport { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ce-time { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 12em; }
+.ce-group { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.ce-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ce-label { color: var(--muted); font-size: .85rem; font-weight: 700; min-width: 4.5em; }
+.ce-row .ce-label:not(:first-child) { margin-left: 10px; min-width: 0; }
+.btn.is-active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.btn:disabled { opacity: .4; }
+
+.ce-progress {
+  position: relative; height: 18px; border-radius: 9px; background: var(--panel-2);
+  border: 1px solid var(--line); cursor: pointer; touch-action: none; overflow: hidden;
+}
+.ce-progress-fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(217, 164, 65, .35); }
+.ce-progress-section { position: absolute; top: 0; bottom: 0; background: rgba(143, 214, 162, .25); }
+.ce-progress-loop { position: absolute; top: 5px; bottom: 5px; background: rgba(143, 184, 230, .6); }
+.ce-progress-section[hidden], .ce-progress-loop[hidden] { display: none; }
+.ce-progress-head { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--accent); }
+
+.ce-stats { margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.ce-message { margin: 0; min-height: 1.5em; color: var(--muted); }
+.ce-message.is-error { color: var(--danger); }
+.ce-help summary { cursor: pointer; color: var(--muted); font-weight: 700; }
+.ce-help dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 8px 0 0; font-size: .88rem; }
+.ce-help dt { color: var(--accent); font-weight: 700; }
+.ce-help dd { margin: 0; }
+.ce-stage-choices { display: grid; gap: 6px; margin: 12px 0; }
+#dialog[hidden] { display: none; }
+
+@media (max-width: 1000px) {
+  body.chart-editor { height: auto; overflow: auto; }
+  .ce-layout { flex-direction: column; }
+  .ce-lanes { height: 70vh; flex: none; min-width: 0; }
+  .ce-side { min-width: 0; max-width: none; overflow: visible; }
+}

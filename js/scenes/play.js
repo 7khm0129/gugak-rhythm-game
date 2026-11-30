@@ -31,8 +31,9 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   }
 
   const isEditor = mode === 'editor';
-  const startSec = youtube.startSec ?? 0;
-  const endSec = youtube.endSec ?? null;
+  // 재생 구간: stages.json의 startSec/endSec. 채보에 section이 있으면 채보를 불러온 뒤 그 구간으로 바꾼다 (SPEC 4.5)
+  let startSec = youtube.startSec ?? 0;
+  let endSec = youtube.endSec ?? null;
   // 레인 키 배치는 설정(localStorage)에서 읽는다. 플레이·녹화 모드 공용 (SPEC 4.1)
   const laneCodes = () => ctx.settings.get().laneKeys;
   const laneLabels = () => laneCodes().map(keyCodeLabel);
@@ -470,6 +471,9 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
       chartNotes = chart.notes;
       chartOffsetMs = chart.offsetMs;
       judge = new Judge(chartNotes, LANE_COUNT);
+      // 채보의 section이 있으면 그 구간만 재생한다 (SPEC 4.5)
+      if (chart.section?.startSec != null) startSec = chart.section.startSec;
+      if (chart.section?.endSec != null) endSec = chart.section.endSec;
     } else if (!isEditor) {
       freeMode = true;
     }
@@ -486,8 +490,8 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
     if (destroyed) return;
     player = createYoutubePlayer(playerHost, {
       videoId: youtube.videoId,
-      startSec: youtube.startSec,
-      endSec: youtube.endSec,
+      startSec: startSec || null,
+      endSec,
       onReady: handleReady,
       onStateChange: handleStateChange,
       onError: handleError,
