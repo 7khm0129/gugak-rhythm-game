@@ -4,6 +4,7 @@
 //   chartFile(파일 형식) · chartDocument(편집 데이터) · editHistory(되돌리기) · snapGrid(박 격자 스냅)
 //   timeline(시각 변환) · editorPlayback(영상 제어) · editorDraw(덧그리기) · mouseEditing(마우스 편집)
 //   testPlay(테스트 플레이) · autosave(자동 저장)
+//   timingMath(BPM 격자 계산) · timingPanel(타이밍 패널) · metronome(메트로놈)
 
 import { h, setChildren } from '../util/dom.js';
 import { createSettingsStore } from '../engine/settings.js';
@@ -15,7 +16,9 @@ import { describeYoutubeError } from '../engine/youtubePlayer.js';
 import { openSettingsPanel } from '../scenes/settingsPanel.js';
 import { parseChartFile, serializeChart, downloadJson } from './chartFile.js';
 import { ChartDocument, MIN_HOLD_SEC } from './chartDocument.js';
-import { snapTime, stepTime, gridStepAt, SNAP_DIVISIONS } from './snapGrid.js';
+import { snapTime, snapHoldEnd, stepTime, gridStepAt, gridLines, distanceToGrid, divisionFamily, SNAP_DIVISIONS, FINEST_DIVISION } from './snapGrid.js';
+import { Metronome } from './metronome.js';
+import { createTimingPanel } from './timingPanel.js';
 import { makeTimeline, totalOffsetSec, videoToChart, chartToVideo } from './timeline.js';
 import { EditorPlayback } from './editorPlayback.js';
 import { drawUnderlay, drawOverlay } from './editorDraw.js';
@@ -38,6 +41,7 @@ const ui = {
   hover: null,
   band: null,
   testResults: new Map(),
+  flagged: new Set(),       // 빨간 테두리로 강조할 노트 (격자 맞추기에서 많이 움직임 / 격자 밖)
   clipboard: [],
   settingsPanel: null,
   dialogOpen: false,
@@ -54,8 +58,11 @@ const offsetSec = () => totalOffsetSec(settings.get().offsetMs, doc.offsetMs);
 const toChart = (video) => videoToChart(video, offsetSec());
 const toVideo = (chart) => chartToVideo(chart, offsetSec());
 const round3 = (x) => Math.round(x * 1000) / 1000;
-// 스냅이 켜져 있으면 가장 가까운 격자로
-const snap = (t) => (ui.snapOn ? snapTime(t, doc.beats, ui.division) : round3(t));
+// 스냅이 켜져 있으면 현재 분할의 가장 가까운 격자선으로 (timing이 있으면 BPM 격자, 없으면 박 기록 격자)
+const snap = (t) => (ui.snapOn ? snapTime(t, doc, ui.division) : round3(t));
+// 롱노트 끝: 스냅이 켜져 있으면 격자선에 (시작과 같은 선이면 다음 선), 꺼져 있으면 그대로
+const holdEnd = (start, rawEnd) => (ui.snapOn ? snapHoldEnd(start, rawEnd, doc, ui.division) : Math.max(start + MIN_HOLD_SEC, round3(rawEnd)));
+const metronome = new Metronome();
 const laneLabels = () => settings.get().laneKeys.map(keyCodeLabel);
 const zoom = () => ZOOM_STEPS[ui.zoomIndex];
 
@@ -166,7 +173,9 @@ async function loadParsed(parsed, { cursorVideo = null, sourceName = '' } = {}) 
   const start = cursorVideo ?? doc.section?.startSec ?? (firstNote != null ? Math.max(0, toVideo(firstNote) - 2) : 0);
   await playback.load(stage.song.youtube.videoId, start);
   const kind = parsed.sourceFormat === 'recording' ? '녹화 파일' : '채보';
-  setMessage(`${sourceName ? `${sourceName} · ` : ''}${kind}을 열었습니다: ${stage.label} ${stage.region}, 노트 ${doc.notes.length}개, 박 ${doc.beats.length}개`);
+  ui.flagged = new Set();
+  setMessage(`${sourceName ? `${sourceName} · ` : ''}${kind}을 열었습니다: ${stage.label} ${stage.region}, 노트 ${doc.notes.length}개, 박 ${doc.beats.length}개`
+    + (doc.timing.length ? `, BPM 구간 ${doc.timing.length}개` : '. 타이밍(BPM)이 없습니다 — 타이밍을 먼저 정해 주세요 (오른쪽 "타이밍" 패널).'), !doc.timing.length);
   refreshControls();
   scheduleSave();
   return true;
@@ -196,13 +205,37 @@ function scheduleSave() {
   scheduleAutosave(() => ({ chart: chartData(), cursorVideo: playback.now() }));
 }
 
-function downloadChart() {
+// 격자 밖 노트 찾기: 가장 촘촘한 1/12 격자(1/1·1/2·1/3·1/4·1/6을 모두 포함)에서 1ms 넘게 떨어진 노트
+function findOffGridNotes() {
+  if (!doc.timing.length) return [];
+  const TOL = 0.001;
+  return doc.notes.filter((n) => distanceToGrid(n.t, doc, FINEST_DIVISION) > TOL
+    || (n.type === 'hold' && distanceToGrid(n.t + n.dur, doc, FINEST_DIVISION) > TOL));
+}
+
+async function downloadChart() {
   if (!doc.isLoaded) return;
+  const offGrid = findOffGridNotes();
+  if (offGrid.length) {
+    ui.flagged = new Set(offGrid.map((n) => n.id));
+    const ok = await askConfirm(
+      `격자 밖에 있는 노트가 ${offGrid.length}개 있습니다 (빨간 테두리). "전체 노트를 격자에 맞추기"로 정리할 수 있습니다. 그래도 다운로드할까요?`,
+      '그래도 다운로드', '돌아가서 고치기');
+    if (!ok) {
+      const first = offGrid[0];
+      playback.seek(toVideo(first.t));
+      setMessage(`격자 밖 노트 ${offGrid.length}개 — 첫 노트 위치(${first.t.toFixed(3)}초)로 이동했습니다.`, true);
+      return;
+    }
+  } else if (!doc.timing.length) {
+    const ok = await askConfirm('타이밍(BPM)이 없는 채보입니다. 그래도 다운로드할까요?', '다운로드');
+    if (!ok) return;
+  }
   doc.version += 1;   // 저장할 때마다 1씩 증가 (SPEC 4.8)
   const data = chartData();
   downloadJson(`${doc.stageId}.json`, data);
   writeAutosave({ chart: data, cursorVideo: playback.now() });
-  setMessage(`${doc.stageId}.json (version ${doc.version}, 노트 ${data.notes.length}개)을 내려받았습니다.`);
+  setMessage(`${doc.stageId}.json (version ${doc.version}, 노트 ${data.notes.length}개, BPM 구간 ${data.timing?.length ?? 0}개)을 내려받았습니다.`);
   refreshControls();
 }
 
@@ -265,10 +298,20 @@ function frame() {
     if (test.session.isFinished(chartTime) || !playback.isPlaying) endTest(true);
   }
 
+  // 메트로놈: BPM 격자의 박(마디 첫 박 포함)을 영상 시각으로 바꿔 미리 예약
+  metronome.tick({
+    playing: playback.isPlaying && doc.timing.length > 0,
+    videoTime: video,
+    rate: playback.rate,
+    beatsAhead: (fromVideo, toVideo2) => gridLines({ timing: doc.timing }, 1, toChart(fromVideo), toChart(toVideo2))
+      .filter((l) => l.kind !== 'sub')
+      .map((l) => ({ t: toVideo(l.t), kind: l.kind })),
+  });
+
   timeline = makeTimeline(layout, chartTime, BASE_SCROLL_PX_PER_SEC * zoom());
   const drawState = {
     timeline, doc, toChartTime: toChart, snapDivision: ui.division, editTarget: ui.editTarget,
-    hover: ui.hover, band: ui.band, testResults: ui.testResults,
+    hover: ui.hover, band: ui.band, testResults: ui.testResults, flagged: ui.flagged,
     loopA: playback.loopA, loopB: playback.loopB, playing: playback.isPlaying || !!test, cursorVideo: video,
   };
   drawPlayFrame(g, layout, {
@@ -300,7 +343,7 @@ function moveCursor(direction, big = false) {
   const chart = toChart(playback.now());
   let next;
   if (big) next = chart + direction * 1;
-  else if (ui.snapOn) next = stepTime(chart, direction, doc.beats, ui.division, 0.1);
+  else if (ui.snapOn) next = stepTime(chart, direction, doc, ui.division, 0.1);
   else next = chart + direction * 0.05;
   playback.seek(toVideo(next));
 }
@@ -323,6 +366,7 @@ attachMouseEditing({
   doc,
   getTimeline: () => timeline,
   snap,
+  snapHoldEnd: holdEnd,
   isEditable,
   getEditTarget: () => ui.editTarget,
   setHover: (hv) => { ui.hover = hv; },
@@ -386,7 +430,7 @@ const laneInput = listenLaneKeys(() => settings.get().laneKeys, {
     const long = isLongPress((ts - start.perf) / 1000);
     const t = snap(start.t);
     doc.change((d) => {
-      if (long) d.addNote({ t, lane, type: 'hold', dur: Math.max(MIN_HOLD_SEC, snap(chartTime) - t) });
+      if (long) d.addNote({ t, lane, type: 'hold', dur: holdEnd(t, chartTime) - t });
       else d.addNote({ t, lane, type: 'tap' });
     });
     hitEffects.push({ lane, atPerf: performance.now(), name: null });
@@ -397,6 +441,7 @@ const laneInput = listenLaneKeys(() => settings.get().laneKeys, {
     if (ui.settingsPanel) { ui.settingsPanel.close(); return; }
     if (test) { endTest(true); return; }
     doc.selection.clear();
+    ui.flagged = new Set();
     doc.emit();
   },
   extraKeys: {
@@ -458,7 +503,16 @@ window.addEventListener('keydown', (e) => {
   if (ctrl && (e.code === 'KeyY' || (e.code === 'KeyZ' && e.shiftKey))) { e.preventDefault(); doc.redo(); return; }
   if (ctrl && e.code === 'KeyZ') { e.preventDefault(); doc.undo(); return; }
 
-  // 재생 중에는 레인 키(실시간 추가)·Space·Esc만 쓴다. 일시정지 중 레인 키는 아래 단축키로만 동작한다.
+  // 재생 중에도 되는 키: T(탭 BPM), M(메트로놈), 1~6(스냅 분할). 단, 재생 중 레인 키와 겹치면 레인 키가 우선.
+  const isLaneKeyWhilePlaying = (playback.isPlaying || test) && settings.get().laneKeys.includes(e.code);
+  if (!ctrl && !e.altKey && !isLaneKeyWhilePlaying) {
+    if (e.code === 'KeyT' && !test) { e.preventDefault(); timingPanel.tap(e.timeStamp); return; }
+    if (e.code === 'KeyM') { e.preventDefault(); timingPanel.toggleMetronome(); return; }
+    const digit = DIVISION_KEYS[e.code];
+    if (digit != null) { e.preventDefault(); setDivision(digit); return; }
+  }
+
+  // 그 밖에는 재생 중에 레인 키(실시간 추가)·Space·Esc만 쓴다. 일시정지 중 레인 키는 아래 단축키로만 동작한다.
   if (playback.isPlaying || test) return;
 
   switch (e.code) {
@@ -481,7 +535,7 @@ window.addEventListener('keydown', (e) => {
     case 'KeyH': {
       if (ctrl || !doc.selection.size) return;
       const first = doc.selectedNotes()[0];
-      doc.change((d) => d.toggleHold(selectedIds(), gridStepAt(first.t, doc.beats, ui.division, 0.5)));
+      doc.change((d) => d.toggleHold(selectedIds(), gridStepAt(first.t, doc, ui.division, 0.5)));
       return;
     }
     case 'KeyB':
@@ -490,7 +544,7 @@ window.addEventListener('keydown', (e) => {
       return;
     case 'BracketLeft': setSectionEdge('start'); return;
     case 'BracketRight': setSectionEdge('end'); return;
-    case 'KeyT': if (!ctrl) startTest(); return;
+    case 'KeyP': if (!ctrl) startTest(); return;
     case 'KeyA': if (ctrl) { e.preventDefault(); doc.notes.forEach((n) => doc.selection.add(n.id)); doc.emit(); } return;
     case 'KeyC': if (ctrl) { e.preventDefault(); copySelection(); } return;
     case 'KeyV': if (ctrl) { e.preventDefault(); pasteAtCursor(); } return;
@@ -537,10 +591,33 @@ setChildren($('target-buttons'), [['notes', '노트'], ['beats', '박']].map(([k
   type: 'button', class: 'btn btn-small', 'data-target': key,
   onClick: () => { ui.editTarget = key; ui.hover = null; refreshControls(); focusCanvas(); },
 }, label)));
-setChildren($('division-buttons'), SNAP_DIVISIONS.map((d) => h('button', {
-  type: 'button', class: 'btn btn-small', 'data-division': d,
-  onClick: () => { ui.division = d; refreshControls(); focusCanvas(); },
+// 스냅 분할 버튼: 2분할 계열(1/1·1/2·1/4)과 3분할 계열(1/3·1/6·1/12)을 색으로 구분, 숫자키 1~6
+const DIVISION_KEYS = {};
+SNAP_DIVISIONS.forEach((d, i) => { DIVISION_KEYS[`Digit${i + 1}`] = d; DIVISION_KEYS[`Numpad${i + 1}`] = d; });
+function setDivision(d) {
+  ui.division = d;
+  refreshControls();
+  setMessage(`스냅 분할 1/${d} (${divisionFamily(d) === 'triple' ? '3분할 계열' : '2분할 계열'})`);
+}
+setChildren($('division-buttons'), SNAP_DIVISIONS.map((d, i) => h('button', {
+  type: 'button', class: `btn btn-small division-${divisionFamily(d)}`, 'data-division': d, title: `숫자키 ${i + 1}`,
+  onClick: () => { setDivision(d); focusCanvas(); },
 }, `1/${d}`)));
+
+// 타이밍 패널 (BPM 구간, 메트로놈, 탭 BPM, 박 기록 맞춤, 격자 맞추기)
+const timingPanel = createTimingPanel({
+  container: $('timing-panel'),
+  doc,
+  metronome,
+  getCursorChart: () => toChart(playback.now()),
+  getDivision: () => ui.division,
+  // 탭 시각: 재생 중이면 영상 기준 시각(배속과 무관한 BPM), 멈춰 있으면 실제 시각
+  getTapTime: (perfMs) => (playback.isPlaying ? toChart(playback.timeAt(perfMs)) : perfMs / 1000),
+  setMessage,
+  setFlagged: (set) => { ui.flagged = set; },
+  focusCanvas,
+});
+doc.onChange(() => timingPanel.render());
 
 // 스테이지 고르기: 열린 채보가 있으면 그 채보의 스테이지(영상)를 바꾸고, 없으면 빈 채보로 시작
 $('stage-select').addEventListener('change', async (e) => {
@@ -635,4 +712,4 @@ async function boot() {
 boot();
 
 // 시험·디버그용
-window.__chartEditor = { doc, playback, ui, get test() { return test; }, startTest, endTest };
+window.__chartEditor = { doc, playback, ui, metronome, get test() { return test; }, startTest, endTest };

@@ -73,6 +73,27 @@ body.chart-editor.is-dragging::after {
 .ce-stage-choices { display: grid; gap: 6px; margin: 12px 0; }
 #dialog[hidden] { display: none; }
 
+/* 스냅 분할 버튼: 2분할 계열(파랑) / 3분할 계열(주황) — 낙하 화면의 분할선 색과 같다 */
+.btn.division-duple { border-color: rgba(110, 170, 255, .6); }
+.btn.division-triple { border-color: rgba(255, 150, 90, .7); }
+.btn.division-duple.is-active { background: #6eaaff; border-color: #6eaaff; color: #0d1726; }
+.btn.division-triple.is-active { background: #ff965a; border-color: #ff965a; color: #26120a; }
+
+/* 타이밍 패널 */
+.ce-timing { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.ce-timing h3 { margin: 0; font-size: 1rem; color: var(--accent); }
+.ce-notice { margin: 0; padding: 6px 10px; border-radius: 8px; background: #3b2a12; color: var(--accent); font-weight: 700; }
+.ce-notice[hidden] { display: none; }
+.ce-timing-table { display: grid; gap: 4px; }
+.ce-timing-row { display: grid; grid-template-columns: 2.6em 7.5em 6.5em 4.5em auto; gap: 6px; align-items: center; }
+.ce-timing-head { color: var(--muted); font-size: .8rem; font-weight: 700; }
+.ce-timing-row.is-selected .ce-num { border-color: var(--accent); }
+.ce-num {
+  font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 6px; padding: .25em .4em; font-variant-numeric: tabular-nums;
+}
+.ce-offset { font-variant-numeric: tabular-nums; min-width: 5.5em; text-align: center; }
+
 @media (max-width: 1000px) {
   body.chart-editor { height: auto; overflow: auto; }
   .ce-layout { flex-direction: column; }

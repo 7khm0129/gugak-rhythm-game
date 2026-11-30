@@ -2,9 +2,14 @@
 // e.code(물리 키 위치)를 써서 한글 입력 상태에서도 같은 키로 인식한다.
 // (한글 자판이어도 A 자리 키는 e.key가 'ㅁ'이지만 e.code는 항상 'KeyA')
 
-// 설정 화면에서 키를 입력받는 중인 요소의 키 입력은 게임이 가져가지 않는다.
+// 설정 화면에서 키를 입력받는 중인 요소, 그리고 글자·숫자 입력칸의 키 입력은 가져가지 않는다.
+// (채보 편집기의 숫자 입력칸에서 Space·레인 키를 눌러도 재생·노트 입력이 되지 않게. Esc는 예외)
 function isCapturingKey(e) {
-  return Boolean(e.target?.closest?.('[data-capturing-key]'));
+  if (e.target?.closest?.('[data-capturing-key]')) return true;
+  const tag = e.target?.tagName;
+  const isTextField = tag === 'TEXTAREA' || tag === 'SELECT'
+    || (tag === 'INPUT' && !['range', 'checkbox', 'radio', 'button'].includes(e.target.type));
+  return isTextField && e.code !== 'Escape';
 }
 
 // 레인 키 누름/뗌, ESC를 받아 콜백으로 넘긴다. 반환값은 정리 함수.
@@ -39,7 +44,8 @@ export function listenLaneKeys(getLaneCodes, { onLaneDown, onLaneUp, onEscape, e
   }
 
   function handleKeyUp(e) {
-    if (isCapturingKey(e)) return;
+    // 뗄 때는 입력칸이어도 처리한다 (누른 채로 입력칸을 눌렀을 때 키가 눌린 채 남지 않게)
+    if (e.target?.closest?.('[data-capturing-key]')) return;
     if (extraKeys[e.code]) {
       e.preventDefault();   // 버튼 위에서 Space를 떼도 클릭되지 않게
       extraKeyUps[e.code]?.(e.timeStamp);

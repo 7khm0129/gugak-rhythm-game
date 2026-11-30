@@ -16,7 +16,7 @@ const DRAG_START_PX = 4;      // 이만큼 움직여야 드래그로 본다
 const BEAT_HIT_PX = 6;        // 박 줄을 집을 수 있는 거리
 const TAIL_HIT_PX = 7;        // 롱노트 끝 손잡이를 집을 수 있는 거리
 
-// ctx: { canvas, doc, getTimeline(), snap(t), isEditable(), getEditTarget(), setHover(h|null), setBand(b|null) }
+// ctx: { canvas, doc, getTimeline(), snap(t), snapHoldEnd(start, t), isEditable(), getEditTarget(), setHover(h|null), setBand(b|null) }
 export function attachMouseEditing(ctx) {
   const { canvas, doc } = ctx;
   let drag = null;   // 진행 중인 드래그 정보
@@ -133,8 +133,8 @@ export function attachMouseEditing(ctx) {
       drag.beat.t = Math.max(0, Math.round(t * 1000) / 1000);
       doc.updateLive();
     } else if (drag.kind === 'resize') {
-      // 롱노트 끝 = 마우스 위치(스냅), 길이는 최소 MIN_HOLD_SEC
-      const end = ctx.snap(t);
+      // 롱노트 끝 = 마우스 위치를 격자선에 붙인 자리 (시작보다 앞이면 시작 다음 선)
+      const end = ctx.snapHoldEnd ? ctx.snapHoldEnd(drag.note.t, t) : ctx.snap(t);
       drag.note.dur = Math.max(MIN_HOLD_SEC, end - drag.note.t);
       doc.updateLive();
     } else if (drag.kind === 'move') {

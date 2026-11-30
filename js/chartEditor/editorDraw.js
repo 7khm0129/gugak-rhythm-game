@@ -2,14 +2,28 @@
 //   underlay: 구간(section) 밖 어둡게, 박 격자 가로줄, Space 롱노트 구간, A–B 표시
 //   overlay : 선택 표시, 롱노트 끝 손잡이, 마우스 위치 미리보기, 범위 선택 상자, 테스트 결과, 현재 시각
 
-import { buildGrid } from './snapGrid.js';
+import { gridLines, divisionFamily } from './snapGrid.js';
+import { measureBeatAt } from './timingMath.js';
 import { JUDGE_COLORS } from '../engine/renderer.js';
+
+// 격자선 모양: 마디선(굵게) > 박선(중간) > 분할선(가늘게).
+// 분할선 색: 2분할 계열(1/2·1/4)은 파랑, 3분할 계열(1/3·1/6·1/12)은 주황 — 한눈에 구분되게.
+const GRID_STYLE = {
+  measure: { color: 'rgba(255, 255, 255, 0.75)', width: 3 },
+  beat: { color: 'rgba(255, 255, 255, 0.38)', width: 2 },
+  sub: {
+    duple: { color: 'rgba(110, 170, 255, 0.42)', width: 1 },
+    triple: { color: 'rgba(255, 150, 90, 0.5)', width: 1 },
+  },
+};
 
 const COLORS = {
   beat: 'rgba(255, 255, 255, 0.38)',
   beatEdit: 'rgba(240, 184, 74, 0.9)',
+  beatTick: 'rgba(240, 184, 74, 0.85)',
   sub: 'rgba(255, 255, 255, 0.13)',
   extended: 'rgba(255, 255, 255, 0.06)',
+  warn: '#e0707a',
   outside: 'rgba(0, 0, 0, 0.5)',
   sectionLine: '#8fd6a2',
   loopLine: '#8fb8e6',
@@ -72,15 +86,39 @@ export function drawUnderlay(g, layout, s) {
     }
   }
 
-  // 박 격자 (박 = 진한 줄, 분할 = 옅은 줄, 첫 박 앞·마지막 박 뒤로 늘린 부분 = 더 옅게)
-  const grid = buildGrid(doc.beats, s.snapDivision, from, to);
-  for (const p of grid) {
-    const y = tl.timeToY(p.t);
-    if (p.strong) horizontalLine(g, layout, y, p.extended ? COLORS.sub : (s.editTarget === 'beats' ? COLORS.beatEdit : COLORS.beat), p.extended ? 1 : 2);
-    else horizontalLine(g, layout, y, p.extended ? COLORS.extended : COLORS.sub, 1);
+  // 격자: timing이 있으면 마디·박·분할선, 없으면 박 기록으로 만든 임시 격자 (snapGrid.js)
+  const usingTiming = doc.timing.length > 0;
+  const family = divisionFamily(s.snapDivision);
+  for (const line of gridLines(doc, s.snapDivision, from, to)) {
+    const y = tl.timeToY(line.t);
+    if (line.extended) {
+      horizontalLine(g, layout, y, line.kind === 'sub' ? COLORS.extended : COLORS.sub, 1);
+      continue;
+    }
+    const style = line.kind === 'sub' ? GRID_STYLE.sub[family] : GRID_STYLE[line.kind];
+    const color = !usingTiming && s.editTarget === 'beats' && line.kind === 'beat' ? COLORS.beatEdit : style.color;
+    horizontalLine(g, layout, y, color, style.width);
   }
-  // 박이 1개뿐이면 격자는 없지만 그 박은 보여 준다
-  if (doc.beats.length === 1) horizontalLine(g, layout, tl.timeToY(doc.beats[0].t), COLORS.beat, 2);
+  // 박 기록이 1개뿐이면 격자는 없지만 그 박은 보여 준다
+  if (!usingTiming && doc.beats.length === 1) horizontalLine(g, layout, tl.timeToY(doc.beats[0].t), COLORS.beat, 2);
+
+  // BPM 구간 시작 표시 (구간마다 박선이 다시 시작되는 자리)
+  if (usingTiming) {
+    for (const seg of doc.timing) {
+      const y = tl.timeToY(seg.t);
+      if (y < -20 || y > layout.height + 20) continue;
+      label(g, `♩=${Number(seg.bpm.toFixed(2))} · ${seg.beatsPerMeasure}박`, x1 - 4, y, '#ffe28a', 'right');
+    }
+  }
+
+  // timing이 있을 때 Space 박 기록은 왼쪽 눈금으로 보여 준다 (격자와 비교용)
+  if (usingTiming || s.editTarget === 'beats') {
+    for (const b of doc.beats) {
+      if (b.t < from - 1 || b.t > to + 1) continue;
+      g.fillStyle = COLORS.beatTick;
+      g.fillRect(x0 - 10, tl.timeToY(b.t) - 1, 10, 3);
+    }
+  }
 
   // 박 편집 모드: 실제 박 위치 표시 (늘린 격자와 구분)
   if (s.editTarget === 'beats') {
@@ -127,6 +165,13 @@ export function drawOverlay(g, layout, s) {
     const headY = tl.timeToY(n.t);
     const topY = n.type === 'hold' ? tl.timeToY(end) : headY - noteHeight / 2;
     const selected = doc.selection.has(n.id);
+    // 격자 맞추기에서 50ms 넘게 움직인 노트, 다운로드 전 검사에서 격자 밖인 노트: 빨간 테두리
+    if (s.flagged?.has(n.id)) {
+      g.strokeStyle = COLORS.warn;
+      g.lineWidth = 3;
+      g.strokeRect(x - 4, topY - 4, w + 8, headY + noteHeight / 2 - topY + 8);
+      g.lineWidth = 1;
+    }
     if (selected) {
       g.strokeStyle = COLORS.selection;
       g.lineWidth = 2;
@@ -182,4 +227,11 @@ export function drawOverlay(g, layout, s) {
   g.textBaseline = 'bottom';
   g.fillStyle = COLORS.text;
   g.fillText(`${s.cursorVideo.toFixed(3)}초`, 6, judgeY - 6);
+
+  // 상단: 현재 마디:박 위치 (timing이 있을 때)
+  const pos = doc.timing.length ? measureBeatAt(doc.timing, tl.viewTime) : null;
+  g.font = '800 15px system-ui, sans-serif';
+  g.textBaseline = 'top';
+  g.fillStyle = pos ? '#ffe28a' : COLORS.muted;
+  g.fillText(pos ? `${pos.measure}마디 ${pos.beat}박` : '타이밍 없음', 8, 10);
 }

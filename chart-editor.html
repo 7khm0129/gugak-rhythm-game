@@ -84,8 +84,11 @@
         <button type="button" class="btn btn-small" id="btn-zoom-in">확대 +</button>
         <button type="button" class="btn btn-small" id="btn-undo">되돌리기</button>
         <button type="button" class="btn btn-small" id="btn-redo">다시 하기</button>
-        <button type="button" class="btn" id="btn-test">테스트 플레이 (T)</button>
+        <button type="button" class="btn" id="btn-test">테스트 플레이 (P)</button>
       </div>
+
+      <!-- 타이밍 패널: BPM 구간, 오프셋, 메트로놈, 탭 BPM, 박 기록 맞춤, 격자 맞추기 (js/chartEditor/timingPanel.js) -->
+      <section class="ce-timing" id="timing-panel"></section>
 
       <p class="ce-stats" id="stats-text"></p>
       <p class="ce-message" id="message" role="status"></p>
@@ -103,9 +106,13 @@
           <dt>Delete</dt><dd>선택한 노트 삭제</dd>
           <dt>Ctrl+A / C / V</dt><dd>전체 선택 / 복사 / 현재 위치에 붙여넣기</dd>
           <dt>Ctrl+Z / Ctrl+Y</dt><dd>되돌리기 / 다시 하기</dd>
-          <dt>B</dt><dd>현재 위치에 박 추가</dd>
+          <dt>B</dt><dd>현재 위치에 박 기록 추가</dd>
           <dt>[ ]</dt><dd>구간 시작 / 끝을 현재 위치로</dd>
-          <dt>T</dt><dd>테스트 플레이 (2초 전부터)</dd>
+          <dt>1 2 3</dt><dd>스냅 1/1 · 1/2 · 1/4 (2분할 계열)</dd>
+          <dt>4 5 6</dt><dd>스냅 1/3 · 1/6 · 1/12 (3분할 계열)</dd>
+          <dt>M</dt><dd>메트로놈 켜기 / 끄기 (재생 중에도)</dd>
+          <dt>T</dt><dd>탭 BPM: 영상을 들으며 박마다 누르기</dd>
+          <dt>P</dt><dd>테스트 플레이 (2초 전부터)</dd>
           <dt>Esc</dt><dd>선택 해제 / 테스트 끝내기</dd>
           <dt id="help-lane-keys">레인 키</dt><dd>재생 중 누르면 노트 추가 (0.25초 이상: hold)</dd>
         </dl>

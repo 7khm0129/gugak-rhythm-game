@@ -15,6 +15,8 @@ export class ChartDocument {
     this.version = 0;
     this.offsetMs = 0;
     this.section = null;      // { startSec, endSec } (영상 시각)
+    this.timing = [];         // [{ id, t, bpm, beatsPerMeasure }] BPM 구간 (timingMath.js)
+    this.extras = {};         // 편집기가 모르는 항목 (그대로 보존)
     this.beats = [];          // [{ id, t, dur? }]
     this.notes = [];          // [{ id, t, lane, type: 'tap'|'hold', dur? }]
     this.nextId = 1;
@@ -43,7 +45,9 @@ export class ChartDocument {
     this.version = parsed.version || 0;
     this.offsetMs = parsed.offsetMs || 0;
     this.section = parsed.section ? { ...parsed.section } : null;
+    this.extras = { ...(parsed.extras || {}) };
     this.nextId = 1;
+    this.timing = (parsed.timing || []).map((s) => ({ ...s, id: this.nextId++ }));
     this.beats = (parsed.beats || []).map((b) => ({ ...b, id: this.nextId++ }));
     this.notes = (parsed.notes || []).map((n) => ({ ...n, id: this.nextId++ }));
     this.selection.clear();
@@ -55,7 +59,7 @@ export class ChartDocument {
   // ----- 되돌리기용 스냅샷 -----
   snapshot() {
     return JSON.stringify({
-      offsetMs: this.offsetMs, section: this.section, beats: this.beats, notes: this.notes, nextId: this.nextId,
+      offsetMs: this.offsetMs, section: this.section, timing: this.timing, beats: this.beats, notes: this.notes, nextId: this.nextId,
     });
   }
 
@@ -63,6 +67,7 @@ export class ChartDocument {
     const s = JSON.parse(snapshot);
     this.offsetMs = s.offsetMs;
     this.section = s.section;
+    this.timing = s.timing || [];
     this.beats = s.beats;
     this.notes = s.notes;
     this.nextId = s.nextId;
@@ -115,6 +120,23 @@ export class ChartDocument {
   sortAll() {
     this.notes.sort((a, b) => a.t - b.t || a.lane - b.lane);
     this.beats.sort((a, b) => a.t - b.t);
+    this.timing.sort((a, b) => a.t - b.t);
+  }
+
+  // ----- BPM 구간 -----
+  addTimingSegment({ t, bpm, beatsPerMeasure = 4 }) {
+    if (this.timing.some((s) => Math.abs(s.t - t) < 0.001)) return null;
+    const seg = { id: this.nextId++, t: Math.max(0, t), bpm, beatsPerMeasure };
+    this.timing.push(seg);
+    return seg;
+  }
+
+  removeTimingSegment(id) {
+    this.timing = this.timing.filter((s) => s.id !== id);
+  }
+
+  timingById(id) {
+    return this.timing.find((s) => s.id === id) || null;
   }
 
   // ----- 노트 -----
