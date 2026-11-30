@@ -8,7 +8,7 @@ import { STAGE_COLORS } from './stageColors.js';
 import { openDifficultySelect } from './difficultySelect.js';
 
 // info 표시 순서 (SPEC 2.3)
-const INFO_ORDER = ['regionSummary', 'tori', 'origin', 'mood', 'features'];
+const INFO_ORDER = ['regionSummary', 'tori', 'origin', 'mood', 'jangdan', 'features'];
 
 // info 한 항목: label은 소제목, text는 본문, features는 items 목록
 function infoSection(key, entry) {
