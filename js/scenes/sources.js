@@ -81,8 +81,10 @@ export function mount(root, ctx) {
       ),
       h('section', { class: 'info-section' }, h('h3', {}, '악기 연주 음원'), detailList(credits.instrumentSamples)),
       h('section', { class: 'info-section' }, h('h3', {}, '장구 키음'), detailList(credits.keysounds)),
+      // 채보 만들기: 같은 문장은 한 번만 (chartAnalysis의 note)
       credits.chartAnalysis?.length
-        ? h('section', { class: 'info-section' }, h('h3', {}, '채보 만들기'), detailList(credits.chartAnalysis.map(({ note }) => ({ note }))))
+        ? h('section', { class: 'info-section' }, h('h3', {}, '채보 만들기'),
+          [...new Set(credits.chartAnalysis.map((a) => a.note).filter(Boolean))].map((note) => h('p', {}, note)))
         : null,
     ),
   );
