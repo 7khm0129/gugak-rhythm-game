@@ -1,0 +1,53 @@
+// 결과 화면 (SPEC 4.3 결과): 판정별 개수, 최대 콤보, 정확도
+// 자유 연주 모드는 누른 횟수만, 녹화 모드는 다운로드 버튼을 보여 준다.
+
+import { h } from '../util/dom.js';
+import { JUDGE_NAMES } from '../engine/judge.js';
+
+export function mount(root, ctx, { stageId, mode, stats, pressCount = 0, recorder = null }) {
+  const stage = ctx.findStage(stageId);
+  if (!stage) { ctx.go('map'); return null; }
+  const recording = ctx.findRecording(stage.song?.creditId);
+
+  let body;
+  if (mode === 'chart' && stats) {
+    body = h('div', { class: 'result-stats' },
+      h('p', { class: 'result-accuracy' }, `${stats.accuracy.toFixed(2)}%`),
+      h('dl', { class: 'result-counts' },
+        JUDGE_NAMES.map((name) => [h('dt', { class: `judge-${name}` }, name), h('dd', {}, String(stats.counts[name]))]),
+        h('dt', {}, 'MAX COMBO'), h('dd', {}, String(stats.maxCombo)),
+      ),
+    );
+  } else if (mode === 'editor') {
+    body = h('div', { class: 'result-stats' },
+      h('p', {}, `박: ${recorder?.beatCount ?? 0}개 · 노트: ${recorder?.count ?? 0}개`),
+      h('button', { type: 'button', class: 'btn btn-primary', onClick: () => recorder?.download() }, `${recorder?.fileName ?? 'beats.json'} 다운로드`),
+      h('p', { class: 'muted' }, '기록 시각은 재생 속도와 상관없이 영상 시각(초) 기준입니다.'),
+    );
+  } else {
+    body = h('div', { class: 'result-stats' },
+      h('p', {}, '채보 준비 중 · 자유 연주 모드'),
+      h('p', { class: 'result-accuracy' }, `${pressCount}회`),
+      h('p', { class: 'muted' }, '누른 키 횟수'),
+    );
+  }
+
+  function replay() {
+    ctx.go('play', { stageId: stage.id, mode: mode === 'editor' ? 'editor' : 'play' });
+  }
+
+  root.append(h('main', { class: 'result-screen' },
+    h('p', { class: 'info-stage' }, `${stage.label} · ${stage.region}`),
+    h('h1', {}, stage.song.title),
+    body,
+    recording?.url
+      ? h('p', {}, h('a', { href: recording.url, target: '_blank', rel: 'noopener noreferrer' }, '원곡 영상 유튜브에서 보기 ↗'))
+      : null,
+    h('div', { class: 'result-actions' },
+      h('button', { type: 'button', class: 'btn', onClick: replay }, '다시 하기'),
+      h('button', { type: 'button', class: 'btn btn-primary', onClick: () => ctx.go('map') }, '지도로'),
+    ),
+  ));
+  root.querySelector('.result-actions .btn-primary')?.focus();
+  return null;
+}

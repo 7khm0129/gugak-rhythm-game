@@ -1,0 +1,372 @@
+{
+  "note": "연주자 정보는 국립국악원 유튜브 영상 설명란에서 옮김. 제출 전 원문과 대조할 것.",
+  "recordings": [
+    {
+      "id": "rec_gyeongbokgung",
+      "stageId": "gyeonggi",
+      "title": "경복궁타령",
+      "source": "국립국악원 유튜브 「교과서 속 우리음악: 민요 '경복궁타령'」",
+      "url": "https://www.youtube.com/watch?v=3-zyWyLODBc",
+      "performance": "국립부산국악원 토요신명무대 (2015.07.04)",
+      "performers": {
+        "민요": "이은혜, 김세윤, 박민주",
+        "피리": "박지원",
+        "대금": "오교선",
+        "해금": "황한나",
+        "아쟁": "진민진",
+        "가야금": "하소라",
+        "거문고": "박혜신",
+        "장구": "강정용"
+      },
+      "license": "유튜브 임베드 재생. 영상의 퍼가기 허용 여부 확인 필요",
+      "playback": "유튜브 IFrame Player API로 공식 영상을 직접 재생 (음원 파일 추출·저장 없음)"
+    },
+    {
+      "id": "rec_cheonan",
+      "stageId": "chungcheong",
+      "title": "천안삼거리",
+      "source": "국립국악원 유튜브 「교과서 속 우리음악: 민요 '천안삼거리'」",
+      "url": "https://www.youtube.com/watch?v=S9rFlxZqcGA",
+      "performance": "국립부산국악원 청소년 국악탐방 (2012.04.26.), 민요모음곡 중",
+      "performers": {
+        "성악": "김미진, 최윤영, 이은혜",
+        "피리": "박지원, 이종철(태)",
+        "대금": "구슬, 오교선",
+        "해금": "하재원, 황한나",
+        "가야금": "김혜련, 김현승",
+        "거문고": "박은하, 손자민",
+        "아쟁": "김애리",
+        "소금": "김상혁",
+        "건반": "김스라",
+        "타악": "이진희, 전성호, 최재근"
+      },
+      "license": "유튜브 임베드 재생. 영상의 퍼가기 허용 여부 확인 필요",
+      "playback": "유튜브 IFrame Player API로 공식 영상을 직접 재생 (음원 파일 추출·저장 없음)"
+    },
+    {
+      "id": "rec_kwaejina",
+      "stageId": "gangwon_gyeongsang",
+      "title": "쾌지나 칭칭나네",
+      "source": "국립국악원 유튜브 「교과서 속 우리음악: 민요 '쾌지나칭칭나네'」",
+      "url": "https://www.youtube.com/watch?v=UVBIs2CpDJc",
+      "performance": "국립부산국악원 토요신명무대 (2015.07.04)",
+      "performers": {
+        "민요": "김미진, 신현주, 신진원, 김영심",
+        "피리": "김스라",
+        "대금": "손지연",
+        "해금": "하재원",
+        "아쟁": "정선겸",
+        "가야금": "이언화",
+        "거문고": "유연정",
+        "장구": "이진희"
+      },
+      "license": "유튜브 임베드 재생. 영상의 퍼가기 허용 여부 확인 필요",
+      "playback": "유튜브 IFrame Player API로 공식 영상을 직접 재생 (음원 파일 추출·저장 없음)"
+    },
+    {
+      "id": "rec_jindo_arirang",
+      "stageId": "jeolla",
+      "title": "진도아리랑",
+      "source": "국립국악원 유튜브 「교과서 속 우리음악: 민요 '진도아리랑'」",
+      "url": "https://www.youtube.com/watch?v=60HYk8hNZk4",
+      "performance": "국립국악원 토요명품공연 (2016.05.28), 아리랑연곡 중",
+      "performers": {
+        "소리": "조경희, 이금미, 김민경, 장효선, 양명희, 이주은",
+        "피리": "장수호",
+        "대금": "문재덕",
+        "해금": "김선구",
+        "가야금": "박준호",
+        "거문고": "이선화",
+        "아쟁": "배런",
+        "장고": "강형수"
+      },
+      "license": "유튜브 임베드 재생. 영상의 퍼가기 허용 여부 확인 필요",
+      "playback": "유튜브 IFrame Player API로 공식 영상을 직접 재생 (음원 파일 추출·저장 없음)"
+    }
+  ],
+  "references": [
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「경토리」 (집필자: 김혜정)",
+      "url": "https://www.gugak.go.kr/ency/topic/view/1307",
+      "stageIds": [
+        "gyeonggi",
+        "chungcheong"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「경복궁타령」",
+      "url": "https://www.gugak.go.kr/ency/topic/view/835",
+      "stageIds": [
+        "gyeonggi"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「양산도」 (집필자: 이윤정)",
+      "url": "https://www.gugak.go.kr/ency/topic/view/834",
+      "stageIds": [
+        "gyeonggi"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「Ⅰ. 민요의 이해」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-1-4-2/HTML5-1-4-2-4/index.htm",
+      "stageIds": [
+        "gyeonggi"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「2. 민요의 분류」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-2-3-2/HTML5-2-3-2-2/index.htm",
+      "stageIds": [
+        "gyeonggi"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「3. 경복궁타령」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-3-3-3/HTML5-3-3-3-2/index.htm",
+      "stageIds": [
+        "gyeonggi"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「천안삼거리」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-1-2-3/HTML5-1-2-3-1/HTML5-1-2-3-1-11/index.htm",
+      "stageIds": [
+        "chungcheong"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「Ⅰ. 민요의 이해」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-1-4-1/HTML5-1-4-1-2/HTML5-1-4-1-2-14/index.htm",
+      "stageIds": [
+        "chungcheong"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「2. 민요의 분류」",
+      "url": "http://academy.gugak.go.kr/dp/pds/HTML5-1-4-2/HTML5-1-4-2-3/index.htm",
+      "stageIds": [
+        "chungcheong"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "한국민족문화대백과사전",
+      "title": "「천안삼거리」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0055954",
+      "stageIds": [
+        "chungcheong"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "한국민족문화대백과사전",
+      "title": "「메나리」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0018122",
+      "stageIds": [
+        "gangwon_gyeongsang"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「칭칭이소리」 (다른 이름: 쾌지나 칭칭나네 / 집필자: 최윤영)",
+      "url": "https://www.gugak.go.kr/ency/topic/view/947",
+      "stageIds": [
+        "gangwon_gyeongsang"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「토리」",
+      "url": "https://www.gugak.go.kr/ency/topic/view/1716",
+      "stageIds": [
+        "gangwon_gyeongsang",
+        "jeolla"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「쾌지나칭칭나네」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-2-3-3/HTML5-2-3-3-8/index.htm",
+      "stageIds": [
+        "gangwon_gyeongsang"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「20. 쾌지나칭칭나네」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-3-3-26/HTML5-3-3-26-2/index.htm",
+      "stageIds": [
+        "gangwon_gyeongsang"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「육자배기」 (집필자: 김삼진)",
+      "url": "https://www.gugak.go.kr/ency/topic/view/923",
+      "stageIds": [
+        "jeolla"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「18. 진도아리랑」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-3-3-23/HTML5-3-3-23-2/index.htm",
+      "stageIds": [
+        "jeolla"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「자진육자배기」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-3-3-19/HTML5-3-3-19-2/index.htm",
+      "stageIds": [
+        "jeolla"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "한국민족문화대백과사전",
+      "title": "「진도아리랑」 (집필자: 김선풍)",
+      "url": "https://encykorea.aks.ac.kr/Article/E0054646",
+      "stageIds": [
+        "jeolla"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "한국민족문화대백과사전",
+      "title": "「산아지타령」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0026275",
+      "stageIds": [
+        "jeolla"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국립국악원 국악아카이브 온라인전시",
+      "title": "「국악기는 내친구」 (피리·대금·아쟁·거문고·장구·소금 소개)",
+      "url": "https://archive.gugak.go.kr/portal/online/searchOnlineDetail?disp_seq=37",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「거문고」",
+      "url": "https://www.gugak.go.kr/ency/topic/view/88",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「소금」",
+      "url": "https://www.gugak.go.kr/ency/topic/view/109",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「운궁법」 (해금·정악아쟁·산조아쟁 활 연주법)",
+      "url": "https://www.gugak.go.kr/ency/topic/view/1737",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「탄법」 (가야금·거문고 오른손 연주법)",
+      "url": "https://www.gugak.go.kr/ency/topic/view/1753",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「농현」",
+      "url": "https://www.gugak.go.kr/ency/topic/view/2104",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 국악사전",
+      "title": "「퇴성」",
+      "url": "https://www.gugak.go.kr/ency/topic/view/2111",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 국악아카이브",
+      "title": "「향피리」",
+      "url": "https://archive.gugak.go.kr/portal/vr/selectVrDetail?seq=40",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 국악아카이브",
+      "title": "「산조대금」",
+      "url": "https://archive.gugak.go.kr/portal/vr/selectVrDetail?seq=32",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「장구와 장단」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-2-4-2/HTML5-2-4-2-3/index.htm",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「자세」",
+      "url": "http://academy.gugak.go.kr/dp/pds/HTML5-1-7-2/HTML5-1-7-2-2/index.htm",
+      "stageIds": [],
+      "category": "instruments"
+    },
+    {
+      "site": "국립국악원 e국악아카데미",
+      "title": "「궁굴채 치기」",
+      "url": "https://academy.gugak.go.kr/dp/pds/HTML5-2-5-5/HTML5-2-5-5-2/HTML5-2-5-5-2-1/index.htm",
+      "stageIds": [],
+      "category": "instruments"
+    }
+  ],
+  "ai": [
+    {
+      "tool": "Claude (채팅)",
+      "scope": "기획 정리, 스테이지 콘텐츠 파일 구성, Claude Code용 작업 요청 작성"
+    },
+    {
+      "tool": "Claude Code",
+      "scope": "게임 코드 구현 (상세 내역은 docs/AI_LOG.md)"
+    }
+  ],
+  "instrumentSamples": [
+    {
+      "note": "악기 탭 연주 음원. 사용자가 제공한 파일의 앞 30초. 출처·이용 조건 확인 필요",
+      "source": "확인 필요",
+      "license": "확인 필요"
+    }
+  ]
+}

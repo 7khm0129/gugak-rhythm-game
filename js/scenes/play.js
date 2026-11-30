@@ -1,0 +1,448 @@
+// 플레이 화면 (SPEC 4.1, 4.3, 4.4, 4.6, 4.7)
+// - 가운데 6레인(캔버스), 옆에 유튜브 영상 패널(가리지 않음)
+// - 시간은 모두 영상 기준 보간 시계(youtubeClock.js)를 쓴다.
+// - 채보(data/charts/{id}.json)가 있으면 노트 판정, 없으면 자유 연주 모드
+// - mode가 'editor'이면 채보 녹화 모드(?editor=1)
+
+import { h, setChildren } from '../util/dom.js';
+import { loadYouTubeApi, createYoutubePlayer, describeYoutubeError, PLAYER_STATE } from '../engine/youtubePlayer.js';
+import { YoutubeClock } from '../engine/youtubeClock.js';
+import { listenLaneKeys, keepFocusOutOfIframe } from '../engine/input.js';
+import { loadChart } from '../engine/chart.js';
+import { Judge } from '../engine/judge.js';
+import { ChartRecorder } from '../engine/chartRecorder.js';
+import { computeLaneLayout, drawPlayFrame, LANE_COUNT } from '../engine/renderer.js';
+import { openSettingsPanel } from './settingsPanel.js';
+
+// 자동 재생이 막혔다고 보고 "재생 시작" 버튼을 보여 줄 때까지 기다리는 시간
+const AUTOPLAY_FALLBACK_MS = 3000;
+// 영상이 시작 구간에 들어왔다고 볼 여유 (초)
+const START_TOLERANCE_SEC = 0.5;
+// 녹화 모드 재생 속도 선택지 (SPEC 4.7)
+const EDITOR_RATES = [1, 0.75, 0.5];
+
+export function mount(root, ctx, { stageId, mode = 'play' }) {
+  const stage = ctx.findStage(stageId);
+  const youtube = stage?.song?.youtube;
+  if (!stage || !youtube?.videoId) {
+    ctx.go(stage ? 'stageInfo' : 'map', { stageId });
+    return null;
+  }
+
+  const isEditor = mode === 'editor';
+  const startSec = youtube.startSec ?? 0;
+  const endSec = youtube.endSec ?? null;
+  const keys = ctx.stagesData.keys;
+  const recording = ctx.findRecording(stage.song.creditId);
+  const debug = new URLSearchParams(location.search).get('debug') === '1';
+
+  // ---------- 화면 구성 ----------
+  const canvas = h('canvas', { class: 'lane-canvas', tabindex: '-1', 'aria-label': '플레이 레인' });
+  const modeBadge = h('div', { class: 'mode-badge', hidden: true });
+  const statusBox = h('div', { class: 'play-status', hidden: true });
+  const overlayHost = h('div', { class: 'lane-overlay-host' });
+  const lanePanel = h('section', { class: 'lane-panel' }, canvas, modeBadge, statusBox, overlayHost);
+
+  const playerHost = h('div', { class: 'yt-host' });
+  // ----- 녹화 모드 패널 (SPEC 4.7): 재생 속도, 박 수, 마지막 박 간격, 다운로드 -----
+  const recordCountEl = h('strong', {}, '0');
+  const beatCountEl = h('strong', {}, '0');
+  const beatIntervalEl = h('strong', {}, '-');
+  const rateButtons = EDITOR_RATES.map((rate) => h('button', {
+    type: 'button',
+    class: `btn btn-rate ${rate === 1 ? 'is-active' : ''}`,
+    onClick: () => changePlaybackRate(rate),
+  }, `${rate}×`));
+  const rateNote = h('span', { class: 'muted' }, '');
+  const editorBox = isEditor
+    ? h('div', { class: 'editor-box' },
+      h('div', { class: 'editor-rates' }, h('span', {}, '재생 속도'), rateButtons, rateNote),
+      h('p', {}, '박: ', beatCountEl, '개 · 마지막 박 간격 ', beatIntervalEl, ' · 노트: ', recordCountEl, '개'),
+      h('p', { class: 'muted' }, 'Space: 박 찍기 · Backspace: 마지막 박 지우기 · S D F J K L: 노트'),
+      h('button', { type: 'button', class: 'btn', onClick: () => recorder.download() }, `${stage.id}-beats.json 다운로드`),
+      h('p', { class: 'muted' }, '기록 시각은 재생 속도와 상관없이 영상 시각(초) 기준입니다.'))
+    : null;
+
+  const videoPanel = h('section', { class: 'video-panel' },
+    h('header', { class: 'video-head' },
+      h('p', { class: 'info-stage' }, `${stage.label} · ${stage.region}`),
+      h('h2', {}, stage.song.title),
+    ),
+    h('div', { class: 'video-frame' }, playerHost),
+    recording ? h('p', { class: 'video-credit' }, recording.source, recording.performance ? ` · ${recording.performance}` : '') : null,
+    h('p', { class: 'key-help' }, `${keys.slice(0, 3).join(' ')}  /  ${keys.slice(3).join(' ')}  ·  ESC 일시정지`),
+    editorBox,
+  );
+
+  root.append(h('div', { class: 'play-layout' }, lanePanel, videoPanel));
+  const g = canvas.getContext('2d');
+  let layout = computeLaneLayout(400, 600);
+
+  // ---------- 상태 ----------
+  let destroyed = false;
+  let rafId = 0;
+  let player = null;
+  let clock = null;
+  let phase = 'loading';          // loading → waiting(영상 준비) → running → ended / paused / error
+  let phaseBeforePause = 'waiting';
+  let pauseMenu = null;
+  let settingsPanel = null;
+  let chartNotes = null;
+  let chartOffsetMs = 0;
+  let judge = null;
+  let freeMode = false;
+  let pressCount = 0;
+  let autoplayTimer = 0;
+  const recorder = isEditor ? new ChartRecorder(stage.id, LANE_COUNT) : null;
+  const pressed = new Array(LANE_COUNT).fill(false);
+  const flashAt = new Array(LANE_COUNT).fill(-Infinity);
+  const hitEffects = [];   // 타격 이펙트 { lane, atPerf, name }
+
+  // 싱크 오프셋: 게임 시각 = 영상 시각 - (설정 오프셋 + 채보 오프셋)
+  const offsetSec = () => (ctx.settings.get().offsetMs + chartOffsetMs) / 1000;
+
+  // 녹화 모드에서 기록할 시각 (영상 시각, 초).
+  // 오프셋(ms)은 실제 시간 기준이라, 느리게 재생할 때는 영상 시각으로 바꾸려면 재생 속도를 곱한다.
+  function recordTimeAt(eventTimeMs) {
+    const rate = player?.getPlaybackRate?.() || 1;
+    return clock.timeAt(eventTimeMs) - offsetSec() * rate;
+  }
+
+  function addHitEffect(lane, name) {
+    hitEffects.push({ lane, atPerf: performance.now(), name });
+    if (hitEffects.length > 24) hitEffects.shift();
+  }
+
+  function updateEditorStats() {
+    if (!recorder) return;
+    recordCountEl.textContent = String(recorder.count);
+    beatCountEl.textContent = String(recorder.beatCount);
+    const gap = recorder.lastBeatInterval;
+    beatIntervalEl.textContent = gap == null ? '-' : `${gap.toFixed(3)}초`;
+  }
+
+  // 녹화 모드 재생 속도 (유튜브 setPlaybackRate). 시계 기준점은 onPlaybackRateChange에서 다시 잡는다.
+  function changePlaybackRate(rate) {
+    try { player?.setPlaybackRate(rate); } catch { /* 플레이어 준비 전 */ }
+    canvas.focus({ preventScroll: true });   // Space가 버튼으로 가지 않게
+  }
+
+  function handlePlaybackRateChange() {
+    const actual = player.getPlaybackRate();
+    if (clock?.running) clock.resyncAnchor();   // 속도가 바뀐 순간부터 새 속도로 보간
+    if (recorder) recorder.playbackRate = actual;
+    rateButtons.forEach((b, i) => b.classList.toggle('is-active', EDITOR_RATES[i] === actual));
+    rateNote.textContent = EDITOR_RATES.includes(actual) ? '' : `(현재 ${actual}×)`;
+  }
+
+  function setStatus(text, action) {
+    setChildren(statusBox, h('p', {}, text), action);
+    statusBox.hidden = false;
+  }
+  function clearStatus() {
+    statusBox.hidden = true;
+    statusBox.replaceChildren();
+  }
+
+  // ---------- 캔버스 크기 ----------
+  const resizeObserver = new ResizeObserver(() => {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layout = computeLaneLayout(rect.width, rect.height);
+  });
+  resizeObserver.observe(canvas);
+
+  // ---------- 입력 ----------
+  const input = listenLaneKeys(keys, {
+    onLaneDown(lane, eventTimeMs) {
+      if (phase === 'paused' || phase === 'ended' || phase === 'error' || settingsPanel) return;
+      pressed[lane] = true;
+      flashAt[lane] = performance.now();
+      pressCount += 1;
+      // 소리는 내지 않는다 (SPEC 4.6). 레인 빛남 + 타격 이펙트만.
+      if (phase !== 'running' || !clock) return;
+      if (recorder) {
+        recorder.press(lane, recordTimeAt(eventTimeMs));
+        addHitEffect(lane, null);
+        return;
+      }
+      if (judge) {
+        // 누른 순간(이벤트 timeStamp)의 영상 시각으로 판정한다.
+        const result = judge.press(lane, clock.timeAt(eventTimeMs) - offsetSec());
+        if (result) addHitEffect(lane, result);
+      } else {
+        addHitEffect(lane, null);   // 자유 연주 모드
+      }
+    },
+    onLaneUp(lane, eventTimeMs) {
+      pressed[lane] = false;
+      if (!clock) return;
+      if (recorder) {
+        recorder.release(lane, recordTimeAt(eventTimeMs));
+        updateEditorStats();
+        return;
+      }
+      judge?.release(lane, clock.timeAt(eventTimeMs) - offsetSec());
+    },
+    // 녹화 모드 전용: 박자 탭
+    extraKeys: isEditor ? {
+      Space(eventTimeMs) {
+        if (phase !== 'running' || !clock) return;
+        recorder.addBeat(recordTimeAt(eventTimeMs));
+        updateEditorStats();
+        for (let lane = 0; lane < LANE_COUNT; lane++) flashAt[lane] = performance.now();
+      },
+      Backspace() {
+        recorder.undoBeat();
+        updateEditorStats();
+      },
+    } : {},
+    onEscape() {
+      if (settingsPanel) { settingsPanel.close(); return; }
+      if (pauseMenu) { resumePlay(); return; }
+      if (phase === 'waiting' || phase === 'running') openPauseMenu(false);
+    },
+  });
+  const stopFocusGuard = keepFocusOutOfIframe(canvas);
+
+  // ---------- 일시정지 메뉴 (레인 영역 안에만 띄움: 영상 패널을 가리지 않음) ----------
+  function openPauseMenu(causedByVideo) {
+    if (pauseMenu || phase === 'ended' || phase === 'error') return;
+    phaseBeforePause = phase === 'running' ? 'running' : 'waiting';
+    phase = 'paused';
+    input.releaseAll();
+    try { player?.pauseVideo(); } catch { /* 플레이어 준비 전 */ }
+    pauseMenu = h('div', { class: 'lane-overlay pause-menu', role: 'dialog', 'aria-label': '일시정지' },
+      h('h2', {}, '일시정지'),
+      causedByVideo ? h('p', { class: 'muted' }, '영상이 멈춰서 게임도 멈췄습니다.') : null,
+      h('button', { type: 'button', class: 'btn btn-primary', onClick: resumePlay }, '계속'),
+      h('button', { type: 'button', class: 'btn', onClick: restartPlay }, '다시'),
+      h('button', { type: 'button', class: 'btn', onClick: openSettings }, '설정'),
+      h('button', { type: 'button', class: 'btn', onClick: () => ctx.go('map') }, '지도로'),
+    );
+    overlayHost.append(pauseMenu);
+    pauseMenu.querySelector('button').focus();
+  }
+
+  function closePauseMenu() {
+    settingsPanel?.close();
+    pauseMenu?.remove();
+    pauseMenu = null;
+  }
+
+  function resumePlay() {
+    closePauseMenu();
+    phase = phaseBeforePause;
+    try { player?.playVideo(); } catch { /* 무시 */ }
+    canvas.focus({ preventScroll: true });
+  }
+
+  function restartPlay() {
+    closePauseMenu();
+    judge = chartNotes ? new Judge(chartNotes, LANE_COUNT) : null;
+    recorder?.reset();
+    updateEditorStats();
+    pressCount = 0;
+    phase = 'waiting';
+    if (clock) clock.hasAdvanced = false;
+    setStatus('영상 준비 중…');
+    try {
+      player.seekTo(startSec, true);
+      player.playVideo();
+    } catch { /* 무시 */ }
+    canvas.focus({ preventScroll: true });
+  }
+
+  function openSettings() {
+    if (settingsPanel) return;
+    settingsPanel = openSettingsPanel(overlayHost, ctx, {
+      onClose: () => {
+        settingsPanel = null;
+        pauseMenu?.querySelector('button')?.focus();
+      },
+    });
+  }
+
+  // ---------- 끝 / 오류 ----------
+  function finishPlay() {
+    if (phase === 'ended' || phase === 'error') return;
+    phase = 'ended';
+    input.releaseAll();
+    try { player?.pauseVideo(); } catch { /* 무시 */ }
+    const result = {
+      stageId: stage.id,
+      mode: isEditor ? 'editor' : (freeMode ? 'free' : 'chart'),
+      stats: judge ? judge.getStats() : null,
+      pressCount,
+      recorder,
+    };
+    setTimeout(() => ctx.go('result', result), 0);
+  }
+
+  function showVideoError(code, detail) {
+    phase = 'error';
+    clearTimeout(autoplayTimer);
+    closePauseMenu();
+    clearStatus();
+    console.warn(`[유튜브 재생 오류] stage=${stage.id} video=${youtube.videoId} code=${code}`);
+    overlayHost.append(h('div', { class: 'lane-overlay error-box', role: 'alert' },
+      h('h2', {}, '이 영상은 사이트에서 재생할 수 없습니다'),
+      h('p', { class: 'muted' }, detail),
+      h('button', { type: 'button', class: 'btn btn-primary', onClick: () => ctx.go('map') }, '지도로'),
+    ));
+    overlayHost.querySelector('.error-box button')?.focus();
+  }
+
+  // ---------- 유튜브 플레이어 이벤트 ----------
+  function handleReady() {
+    if (destroyed) return;
+    const iframe = player.getIframe();
+    iframe.setAttribute('tabindex', '-1');   // Tab 키로 iframe에 들어가지 않게
+    iframe.setAttribute('title', `${stage.song.title} 영상`);
+    clock = new YoutubeClock(player);
+    phase = 'waiting';
+    setStatus('영상 준비 중…');
+    player.playVideo();
+    // 자동 재생이 막힌 경우를 대비한 버튼
+    autoplayTimer = setTimeout(() => {
+      if (destroyed || phase !== 'waiting' || clock.running) return;
+      setStatus('영상이 시작되지 않으면 아래 버튼이나 영상을 눌러 주세요.',
+        h('button', { type: 'button', class: 'btn btn-primary', onClick: () => { player.playVideo(); canvas.focus(); } }, '재생 시작'));
+    }, AUTOPLAY_FALLBACK_MS);
+  }
+
+  function handleStateChange(event) {
+    if (destroyed || !clock) return;
+    const state = event.data;
+    clock.handleStateChange(state);   // 시계는 PLAYING일 때만 간다
+    if (debug) console.log('[player state]', state, 'time', player.getCurrentTime());
+
+    if (state === PLAYER_STATE.PLAYING) {
+      if (phase === 'paused') {
+        // 메뉴가 열린 상태에서 영상을 직접 눌러 다시 재생한 경우 → 게임도 계속
+        closePauseMenu();
+        phase = phaseBeforePause;
+      }
+      if (phase === 'running') clearStatus();
+    } else if (state === PLAYER_STATE.BUFFERING) {
+      if (phase === 'running') setStatus('영상 불러오는 중…');
+    } else if (state === PLAYER_STATE.PAUSED) {
+      // 사용자가 영상을 직접 눌러 멈춘 경우 → 게임도 일시정지 메뉴
+      if (phase === 'running' || phase === 'waiting') openPauseMenu(true);
+    } else if (state === PLAYER_STATE.ENDED) {
+      if (phase === 'running') finishPlay();
+    }
+  }
+
+  function handleError(event) {
+    if (destroyed) return;
+    showVideoError(event.data, `오류 코드 ${event.data}: ${describeYoutubeError(event.data)}`);
+  }
+
+  // ---------- 매 프레임 ----------
+  function frame() {
+    if (destroyed) return;
+    rafId = requestAnimationFrame(frame);
+
+    let videoTime = startSec;
+    if (clock) {
+      clock.sample();
+      videoTime = clock.now();
+    }
+
+    // 광고·시작 지연: 영상이 실제로 시작 구간을 재생하기 시작해야 게임 시작
+    if (phase === 'waiting' && clock?.running && clock.hasAdvanced && videoTime >= startSec - START_TOLERANCE_SEC) {
+      phase = 'running';
+      clearTimeout(autoplayTimer);
+      clearStatus();
+    }
+
+    const gameTime = videoTime - offsetSec();
+    if (phase === 'running') {
+      judge?.update(gameTime);
+      if (endSec != null && videoTime >= endSec) {
+        finishPlay();
+        return;
+      }
+    }
+
+    const duration = player?.getDuration?.() || 0;
+    const stopAt = endSec ?? duration;
+    const progress = stopAt > startSec ? (videoTime - startSec) / (stopAt - startSec) : null;
+
+    drawPlayFrame(g, layout, {
+      gameTime,
+      notes: judge ? judge.notes : null,
+      pressed,
+      flashAt,
+      keys,
+      hitEffects,
+      judge,
+      scrollSpeed: ctx.settings.get().scrollSpeed,
+      progress,
+    });
+
+    if (debug && clock) {
+      const s = clock.stats;
+      g.fillStyle = '#9f9';
+      g.font = '12px monospace';
+      g.textAlign = 'left';
+      g.fillText(`t=${videoTime.toFixed(3)} drift=${s.lastDriftMs.toFixed(1)}ms max=${s.maxDriftMs.toFixed(1)} soft=${s.softFixes} hard=${s.hardFixes}`, 8, 40);
+    }
+  }
+
+  // ---------- 시작 ----------
+  async function start() {
+    setStatus('영상 준비 중…');
+    const chart = isEditor ? null : await loadChart(stage.id, LANE_COUNT);
+    if (destroyed) return;
+    if (chart && chart.notes.length) {
+      chartNotes = chart.notes;
+      chartOffsetMs = chart.offsetMs;
+      judge = new Judge(chartNotes, LANE_COUNT);
+    } else if (!isEditor) {
+      freeMode = true;
+    }
+    modeBadge.textContent = isEditor ? '채보 녹화 모드 · 키 입력을 기록합니다'
+      : freeMode ? '채보 준비 중 · 자유 연주 모드' : '';
+    modeBadge.hidden = !modeBadge.textContent;
+
+    try {
+      await loadYouTubeApi();
+    } catch (err) {
+      showVideoError('API', err.message);
+      return;
+    }
+    if (destroyed) return;
+    player = createYoutubePlayer(playerHost, {
+      videoId: youtube.videoId,
+      startSec: youtube.startSec,
+      endSec: youtube.endSec,
+      onReady: handleReady,
+      onStateChange: handleStateChange,
+      onError: handleError,
+      onPlaybackRateChange: handlePlaybackRateChange,
+    });
+  }
+
+  rafId = requestAnimationFrame(frame);
+  start();
+
+  // 시험·디버그용 (?debug=1 없이도 콘솔에서 상태 확인 가능)
+  window.__gugakPlay = { get phase() { return phase; }, get clock() { return clock; }, get player() { return player; } };
+
+  // ---------- 정리 ----------
+  return () => {
+    destroyed = true;
+    cancelAnimationFrame(rafId);
+    clearTimeout(autoplayTimer);
+    resizeObserver.disconnect();
+    input.dispose();
+    stopFocusGuard();
+    try { player?.destroy(); } catch { /* 무시 */ }
+    delete window.__gugakPlay;
+  };
+}
