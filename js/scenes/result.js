@@ -20,7 +20,7 @@ export function mount(root, ctx, { stageId, mode, stats, pressCount = 0, recorde
     );
   } else if (mode === 'editor') {
     body = h('div', { class: 'result-stats' },
-      h('p', {}, `박: ${recorder?.beatCount ?? 0}개 · 노트: ${recorder?.count ?? 0}개`),
+      h('p', {}, `박: ${recorder?.tapBeatCount ?? 0}개 · 롱노트: ${recorder?.longBeatCount ?? 0}개 · 노트: ${recorder?.count ?? 0}개`),
       h('button', { type: 'button', class: 'btn btn-primary', onClick: () => recorder?.download() }, `${recorder?.fileName ?? 'beats.json'} 다운로드`),
       h('p', { class: 'muted' }, '기록 시각은 재생 속도와 상관없이 영상 시각(초) 기준입니다.'),
     );

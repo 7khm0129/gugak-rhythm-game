@@ -10,7 +10,7 @@ import { YoutubeClock } from '../engine/youtubeClock.js';
 import { listenLaneKeys, keepFocusOutOfIframe } from '../engine/input.js';
 import { loadChart } from '../engine/chart.js';
 import { Judge } from '../engine/judge.js';
-import { ChartRecorder } from '../engine/chartRecorder.js';
+import { ChartRecorder, LONG_PRESS_SEC } from '../engine/chartRecorder.js';
 import { computeLaneLayout, drawPlayFrame, LANE_COUNT } from '../engine/renderer.js';
 import { openSettingsPanel } from './settingsPanel.js';
 
@@ -41,13 +41,17 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   const modeBadge = h('div', { class: 'mode-badge', hidden: true });
   const statusBox = h('div', { class: 'play-status', hidden: true });
   const overlayHost = h('div', { class: 'lane-overlay-host' });
-  const lanePanel = h('section', { class: 'lane-panel' }, canvas, modeBadge, statusBox, overlayHost);
+  // 녹화 모드: Space를 길게 누르는 동안 "롱노트 기록 중" 표시
+  const holdIndicator = h('div', { class: 'hold-indicator', hidden: true });
+  const lanePanel = h('section', { class: 'lane-panel' }, canvas, modeBadge, holdIndicator, statusBox, overlayHost);
 
   const playerHost = h('div', { class: 'yt-host' });
   // ----- 녹화 모드 패널 (SPEC 4.7): 재생 속도, 박 수, 마지막 박 간격, 다운로드 -----
   const recordCountEl = h('strong', {}, '0');
   const beatCountEl = h('strong', {}, '0');
+  const longCountEl = h('strong', {}, '0');
   const beatIntervalEl = h('strong', {}, '-');
+  const beatLog = h('ol', { class: 'beat-log' });   // 최근 기록 (박 / 롱노트 구분)
   const rateButtons = EDITOR_RATES.map((rate) => h('button', {
     type: 'button',
     class: `btn btn-rate ${rate === 1 ? 'is-active' : ''}`,
@@ -57,8 +61,9 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   const editorBox = isEditor
     ? h('div', { class: 'editor-box' },
       h('div', { class: 'editor-rates' }, h('span', {}, '재생 속도'), rateButtons, rateNote),
-      h('p', {}, '박: ', beatCountEl, '개 · 마지막 박 간격 ', beatIntervalEl, ' · 노트: ', recordCountEl, '개'),
-      h('p', { class: 'muted' }, 'Space: 박 찍기 · Backspace: 마지막 박 지우기 · S D F J K L: 노트'),
+      h('p', {}, '박: ', beatCountEl, '개 · 롱노트: ', longCountEl, '개 · 마지막 박 간격 ', beatIntervalEl, ' · 노트: ', recordCountEl, '개'),
+      beatLog,
+      h('p', { class: 'muted' }, `Space 짧게: 박 · Space ${LONG_PRESS_SEC}초 이상: 롱노트 · Backspace: 마지막 항목 지우기 · S D F J K L: 노트`),
       h('button', { type: 'button', class: 'btn', onClick: () => recorder.download() }, `${stage.id}-beats.json 다운로드`),
       h('p', { class: 'muted' }, '기록 시각은 재생 속도와 상관없이 영상 시각(초) 기준입니다.'))
     : null;
@@ -116,9 +121,20 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   function updateEditorStats() {
     if (!recorder) return;
     recordCountEl.textContent = String(recorder.count);
-    beatCountEl.textContent = String(recorder.beatCount);
+    beatCountEl.textContent = String(recorder.tapBeatCount);
+    longCountEl.textContent = String(recorder.longBeatCount);
     const gap = recorder.lastBeatInterval;
     beatIntervalEl.textContent = gap == null ? '-' : `${gap.toFixed(3)}초`;
+    setChildren(beatLog, recorder.recentBeats(6).map((b) => (b.dur == null
+      ? h('li', { class: 'beat-tap' }, h('span', { class: 'beat-kind' }, '박'), ` ${b.t.toFixed(3)}초`)
+      : h('li', { class: 'beat-long' }, h('span', { class: 'beat-kind' }, '롱노트'), ` ${b.t.toFixed(3)}초 · 길이 ${b.dur.toFixed(3)}초`))));
+  }
+
+  // Space를 누르고 있던 기록을 마무리 (일시정지·종료 때 keyup을 못 받는 경우)
+  function finishSpaceHold(perfMs) {
+    if (!recorder?.isSpaceHeld() || !clock) return;
+    recorder.endSpace(recordTimeAt(perfMs), perfMs);
+    updateEditorStats();
   }
 
   // 녹화 모드 재생 속도 (유튜브 setPlaybackRate). 시계 기준점은 onPlaybackRateChange에서 다시 잡는다.
@@ -187,16 +203,22 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
       }
       judge?.release(lane, clock.timeAt(eventTimeMs) - offsetSec());
     },
-    // 녹화 모드 전용: 박자 탭
+    // 녹화 모드 전용: 박자 탭 (짧게 = 박, LONG_PRESS_SEC 이상 = 롱노트 구간)
     extraKeys: isEditor ? {
       Space(eventTimeMs) {
         if (phase !== 'running' || !clock) return;
-        recorder.addBeat(recordTimeAt(eventTimeMs));
-        updateEditorStats();
+        recorder.startSpace(recordTimeAt(eventTimeMs), eventTimeMs);
         for (let lane = 0; lane < LANE_COUNT; lane++) flashAt[lane] = performance.now();
       },
       Backspace() {
         recorder.undoBeat();
+        updateEditorStats();
+      },
+    } : {},
+    extraKeyUps: isEditor ? {
+      Space(eventTimeMs) {
+        if (!recorder.isSpaceHeld() || !clock) return;
+        recorder.endSpace(recordTimeAt(eventTimeMs), eventTimeMs);
         updateEditorStats();
       },
     } : {},
@@ -212,6 +234,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   function openPauseMenu(causedByVideo) {
     if (pauseMenu || phase === 'ended' || phase === 'error') return;
     phaseBeforePause = phase === 'running' ? 'running' : 'waiting';
+    finishSpaceHold(performance.now());
     phase = 'paused';
     input.releaseAll();
     try { player?.pauseVideo(); } catch { /* 플레이어 준비 전 */ }
@@ -269,6 +292,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   // ---------- 끝 / 오류 ----------
   function finishPlay() {
     if (phase === 'ended' || phase === 'error') return;
+    finishSpaceHold(performance.now());
     phase = 'ended';
     input.releaseAll();
     try { player?.pauseVideo(); } catch { /* 무시 */ }
@@ -384,6 +408,16 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
       scrollSpeed: ctx.settings.get().scrollSpeed,
       progress,
     });
+
+    // 녹화 모드: Space를 LONG_PRESS_SEC 이상 누르고 있으면 "롱노트 기록 중"과 경과 시간(영상 시각)
+    if (recorder) {
+      const nowPerf = performance.now();
+      const longPress = recorder.isLongPressInProgress(nowPerf) && clock;
+      holdIndicator.hidden = !longPress;
+      if (longPress) {
+        holdIndicator.textContent = `롱노트 기록 중 · ${recorder.spaceElapsed(recordTimeAt(nowPerf)).toFixed(2)}초`;
+      }
+    }
 
     if (debug && clock) {
       const s = clock.stats;

@@ -7,7 +7,8 @@ export function laneKeyCodes(keys) {
 
 // 레인 키 누름/뗌, ESC를 받아 콜백으로 넘긴다. 반환값은 정리 함수.
 // extraKeys: { 'Space': (timeStamp) => ..., 'Backspace': ... } 처럼 녹화 모드용 추가 키 (선택)
-export function listenLaneKeys(keys, { onLaneDown, onLaneUp, onEscape, extraKeys = {} }) {
+// extraKeyUps: { 'Space': (timeStamp) => ... } 추가 키를 뗐을 때 (선택)
+export function listenLaneKeys(keys, { onLaneDown, onLaneUp, onEscape, extraKeys = {}, extraKeyUps = {} }) {
   const codes = laneKeyCodes(keys);
   const held = new Array(codes.length).fill(false);
 
@@ -32,7 +33,11 @@ export function listenLaneKeys(keys, { onLaneDown, onLaneUp, onEscape, extraKeys
   }
 
   function handleKeyUp(e) {
-    if (extraKeys[e.code]) { e.preventDefault(); return; }   // 버튼 위에서 Space를 떼도 클릭되지 않게
+    if (extraKeys[e.code]) {
+      e.preventDefault();   // 버튼 위에서 Space를 떼도 클릭되지 않게
+      extraKeyUps[e.code]?.(e.timeStamp);
+      return;
+    }
     const lane = codes.indexOf(e.code);
     if (lane < 0) return;
     e.preventDefault();
