@@ -1,6 +1,6 @@
 {
  "stageId": "jeolla",
- "version": 3,
+ "version": 4,
  "offsetMs": 0,
  "difficulty": "보통",
  "timing": [
@@ -295,15 +295,6 @@
    "lane": 1,
    "type": "tap",
    "sound": "kung"
-  },
-  {
-   "t": 15.163,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
   },
   {
    "t": 15.182,
@@ -828,15 +819,6 @@
    "sound": "kung"
   },
   {
-   "t": 52.14,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
-  },
-  {
    "t": 52.184,
    "lane": [
     1,
@@ -931,15 +913,6 @@
    "lane": 0,
    "type": "tap",
    "sound": "kung"
-  },
-  {
-   "t": 59.595,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
   },
   {
    "t": 59.604,
@@ -1158,15 +1131,6 @@
    "sound": "kung"
   },
   {
-   "t": 74.288,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
-  },
-  {
    "t": 74.34,
    "lane": [
     1,
@@ -1263,15 +1227,6 @@
    "sound": "kung"
   },
   {
-   "t": 81.625,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
-  },
-  {
    "t": 81.636,
    "lane": [
     1,
@@ -1366,15 +1321,6 @@
    "lane": 0,
    "type": "tap",
    "sound": "kung"
-  },
-  {
-   "t": 89.052,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
   },
   {
    "t": 89.065,
@@ -1603,12 +1549,6 @@
    "lane": 1,
    "type": "tap",
    "sound": "kung"
-  },
-  {
-   "t": 103.431,
-   "lane": 4,
-   "type": "hold",
-   "dur": 1.12
   },
   {
    "t": 103.518,

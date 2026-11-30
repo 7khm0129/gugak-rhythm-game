@@ -1,6 +1,6 @@
 {
  "stageId": "jeolla",
- "version": 3,
+ "version": 4,
  "offsetMs": 0,
  "difficulty": "어려움",
  "timing": [
@@ -429,15 +429,6 @@
    "lane": 3,
    "type": "tap",
    "sound": "deok"
-  },
-  {
-   "t": 15.163,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
   },
   {
    "t": 15.182,
@@ -1346,15 +1337,6 @@
    "sound": "deok"
   },
   {
-   "t": 52.14,
-   "lane": [
-    2,
-    3
-   ],
-   "type": "chord",
-   "sound": "deong"
-  },
-  {
    "t": 52.184,
    "lane": [
     0,
@@ -1527,15 +1509,6 @@
    "t": 59.389,
    "lane": 1,
    "type": "tap"
-  },
-  {
-   "t": 59.595,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
   },
   {
    "t": 59.604,
@@ -1930,15 +1903,6 @@
    "type": "tap"
   },
   {
-   "t": 74.288,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
-  },
-  {
    "t": 74.34,
    "lane": [
     2,
@@ -2133,15 +2097,6 @@
    "type": "tap"
   },
   {
-   "t": 81.625,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
-  },
-  {
    "t": 81.636,
    "lane": [
     2,
@@ -2314,15 +2269,6 @@
    "lane": 4,
    "type": "tap",
    "sound": "deok"
-  },
-  {
-   "t": 89.052,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
   },
   {
    "t": 89.065,
@@ -2732,12 +2678,6 @@
    "lane": 3,
    "type": "tap",
    "sound": "deok"
-  },
-  {
-   "t": 103.431,
-   "lane": 1,
-   "type": "hold",
-   "dur": 1.12
   },
   {
    "t": 103.518,

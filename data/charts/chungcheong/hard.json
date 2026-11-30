@@ -1,6 +1,6 @@
 {
  "stageId": "chungcheong",
- "version": 3,
+ "version": 4,
  "offsetMs": 0,
  "difficulty": "어려움",
  "timing": [
@@ -1366,15 +1366,6 @@
    "t": 53.958,
    "lane": 2,
    "type": "tap"
-  },
-  {
-   "t": 54.138,
-   "lane": [
-    0,
-    5
-   ],
-   "type": "chord",
-   "sound": "deong"
   },
   {
    "t": 54.173,
