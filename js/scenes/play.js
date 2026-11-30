@@ -11,6 +11,7 @@ import { listenLaneKeys, keepFocusOutOfIframe } from '../engine/input.js';
 import { loadChart } from '../engine/chart.js';
 import { Judge } from '../engine/judge.js';
 import { ChartRecorder, LONG_PRESS_SEC } from '../engine/chartRecorder.js';
+import { keyCodeLabel } from '../engine/keyBindings.js';
 import { computeLaneLayout, drawPlayFrame, LANE_COUNT } from '../engine/renderer.js';
 import { openSettingsPanel } from './settingsPanel.js';
 
@@ -32,7 +33,13 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   const isEditor = mode === 'editor';
   const startSec = youtube.startSec ?? 0;
   const endSec = youtube.endSec ?? null;
-  const keys = ctx.stagesData.keys;
+  // 레인 키 배치는 설정(localStorage)에서 읽는다. 플레이·녹화 모드 공용 (SPEC 4.1)
+  const laneCodes = () => ctx.settings.get().laneKeys;
+  const laneLabels = () => laneCodes().map(keyCodeLabel);
+  const keyHelpText = () => {
+    const labels = laneLabels();
+    return `${labels.slice(0, 3).join(' ')}  /  ${labels.slice(3).join(' ')}  ·  ESC 일시정지`;
+  };
   const recording = ctx.findRecording(stage.song.creditId);
   const debug = new URLSearchParams(location.search).get('debug') === '1';
 
@@ -52,6 +59,12 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   const longCountEl = h('strong', {}, '0');
   const beatIntervalEl = h('strong', {}, '-');
   const beatLog = h('ol', { class: 'beat-log' });   // 최근 기록 (박 / 롱노트 구분)
+  const noteLog = h('ol', { class: 'beat-log' });   // 최근 레인 기록 (tap / hold 구분)
+  const tapCountEl = h('strong', {}, '0');
+  const holdCountEl = h('strong', {}, '0');
+  const keyHelpEl = h('p', { class: 'key-help' }, keyHelpText());
+  // 설정에서 키 배치를 바꾸면 안내 문구도 바로 바꾼다 (레인 아래 키 이름은 매 프레임 다시 그림)
+  const stopSettingsWatch = ctx.settings.onChange(() => { keyHelpEl.textContent = keyHelpText(); });
   const rateButtons = EDITOR_RATES.map((rate) => h('button', {
     type: 'button',
     class: `btn btn-rate ${rate === 1 ? 'is-active' : ''}`,
@@ -61,9 +74,15 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   const editorBox = isEditor
     ? h('div', { class: 'editor-box' },
       h('div', { class: 'editor-rates' }, h('span', {}, '재생 속도'), rateButtons, rateNote),
-      h('p', {}, '박: ', beatCountEl, '개 · 롱노트: ', longCountEl, '개 · 마지막 박 간격 ', beatIntervalEl, ' · 노트: ', recordCountEl, '개'),
-      beatLog,
-      h('p', { class: 'muted' }, `Space 짧게: 박 · Space ${LONG_PRESS_SEC}초 이상: 롱노트 · Backspace: 마지막 항목 지우기 · S D F J K L: 노트`),
+      h('div', { class: 'editor-logs' },
+        h('div', {},
+          h('p', {}, 'Space — 박: ', beatCountEl, ' · 롱노트: ', longCountEl, ' · 마지막 박 간격 ', beatIntervalEl),
+          beatLog),
+        h('div', {},
+          h('p', {}, '레인 키 — tap: ', tapCountEl, ' · hold: ', holdCountEl, ' (합계 ', recordCountEl, ')'),
+          noteLog),
+      ),
+      h('p', { class: 'muted' }, `짧게: 박·tap · ${LONG_PRESS_SEC}초 이상 누름: 롱노트·hold · Backspace: 마지막 박/롱노트 지우기`),
       h('button', { type: 'button', class: 'btn', onClick: () => recorder.download() }, `${stage.id}-beats.json 다운로드`),
       h('p', { class: 'muted' }, '기록 시각은 재생 속도와 상관없이 영상 시각(초) 기준입니다.'))
     : null;
@@ -75,7 +94,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
     ),
     h('div', { class: 'video-frame' }, playerHost),
     recording ? h('p', { class: 'video-credit' }, recording.source, recording.performance ? ` · ${recording.performance}` : '') : null,
-    h('p', { class: 'key-help' }, `${keys.slice(0, 3).join(' ')}  /  ${keys.slice(3).join(' ')}  ·  ESC 일시정지`),
+    keyHelpEl,
     editorBox,
   );
 
@@ -125,6 +144,12 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
     longCountEl.textContent = String(recorder.longBeatCount);
     const gap = recorder.lastBeatInterval;
     beatIntervalEl.textContent = gap == null ? '-' : `${gap.toFixed(3)}초`;
+    tapCountEl.textContent = String(recorder.tapCount);
+    holdCountEl.textContent = String(recorder.holdCount);
+    const labels = laneLabels();
+    setChildren(noteLog, recorder.recentNotes(6).map((n) => (n.type === 'hold'
+      ? h('li', { class: 'beat-long' }, h('span', { class: 'beat-kind' }, 'hold'), ` ${labels[n.lane]} · ${n.t.toFixed(3)}초 · 길이 ${n.dur.toFixed(3)}초`)
+      : h('li', { class: 'beat-tap' }, h('span', { class: 'beat-kind' }, 'tap'), ` ${labels[n.lane]} · ${n.t.toFixed(3)}초`))));
     setChildren(beatLog, recorder.recentBeats(6).map((b) => (b.dur == null
       ? h('li', { class: 'beat-tap' }, h('span', { class: 'beat-kind' }, '박'), ` ${b.t.toFixed(3)}초`)
       : h('li', { class: 'beat-long' }, h('span', { class: 'beat-kind' }, '롱노트'), ` ${b.t.toFixed(3)}초 · 길이 ${b.dur.toFixed(3)}초`))));
@@ -172,7 +197,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   resizeObserver.observe(canvas);
 
   // ---------- 입력 ----------
-  const input = listenLaneKeys(keys, {
+  const input = listenLaneKeys(laneCodes, {
     onLaneDown(lane, eventTimeMs) {
       if (phase === 'paused' || phase === 'ended' || phase === 'error' || settingsPanel) return;
       pressed[lane] = true;
@@ -181,7 +206,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
       // 소리는 내지 않는다 (SPEC 4.6). 레인 빛남 + 타격 이펙트만.
       if (phase !== 'running' || !clock) return;
       if (recorder) {
-        recorder.press(lane, recordTimeAt(eventTimeMs));
+        recorder.press(lane, recordTimeAt(eventTimeMs), eventTimeMs);
         addHitEffect(lane, null);
         return;
       }
@@ -197,7 +222,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
       pressed[lane] = false;
       if (!clock) return;
       if (recorder) {
-        recorder.release(lane, recordTimeAt(eventTimeMs));
+        recorder.release(lane, recordTimeAt(eventTimeMs), eventTimeMs);
         updateEditorStats();
         return;
       }
@@ -402,7 +427,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
       notes: judge ? judge.notes : null,
       pressed,
       flashAt,
-      keys,
+      keys: laneLabels(),
       hitEffects,
       judge,
       scrollSpeed: ctx.settings.get().scrollSpeed,
@@ -412,11 +437,19 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
     // 녹화 모드: Space를 LONG_PRESS_SEC 이상 누르고 있으면 "롱노트 기록 중"과 경과 시간(영상 시각)
     if (recorder) {
       const nowPerf = performance.now();
-      const longPress = recorder.isLongPressInProgress(nowPerf) && clock;
-      holdIndicator.hidden = !longPress;
-      if (longPress) {
-        holdIndicator.textContent = `롱노트 기록 중 · ${recorder.spaceElapsed(recordTimeAt(nowPerf)).toFixed(2)}초`;
+      const parts = [];
+      if (clock) {
+        const nowVideo = recordTimeAt(nowPerf);
+        if (recorder.isLongPressInProgress(nowPerf)) {
+          parts.push(`Space ${recorder.spaceElapsed(nowVideo).toFixed(2)}초`);
+        }
+        const labels = laneLabels();
+        for (const lane of recorder.heldLongLanes(nowPerf)) {
+          parts.push(`${labels[lane]} ${Math.max(0, nowVideo - recorder.pressStart[lane].t).toFixed(2)}초`);
+        }
       }
+      holdIndicator.hidden = parts.length === 0;
+      if (parts.length) holdIndicator.textContent = `롱노트 기록 중 · ${parts.join(' · ')}`;
     }
 
     if (debug && clock) {
@@ -476,6 +509,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
     resizeObserver.disconnect();
     input.dispose();
     stopFocusGuard();
+    stopSettingsWatch();
     try { player?.destroy(); } catch { /* 무시 */ }
     delete window.__gugakPlay;
   };

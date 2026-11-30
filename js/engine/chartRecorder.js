@@ -1,17 +1,19 @@
 // 채보 녹화 (SPEC 4.7)
-// - S D F J K L: 영상 기준 시계로 키를 누른 시각·레인·누른 시간을 notes에 기록
+// - 레인 키: 짧게 누르면 { t, lane, type: 'tap' }, 길게 누르면 { t, lane, type: 'hold', dur }으로 notes에 기록
 // - Space: 짧게 누르면 박 { t }, 길게 누르면 롱노트 구간 { t, dur }으로 beats에 기록
-//   (Backspace로 마지막 항목 삭제)
+//   (Backspace로 마지막 박/롱노트 삭제)
 // - 모든 시각과 dur는 영상 시각(초) 기준이라 재생 속도(0.5·0.75·1.0배)와 무관하다.
 // 다운로드 형식: { stageId, playbackRate, beats: [{ t } 또는 { t, dur }...], notes: [...] }
 
-// Space를 이 시간 이상 누르고 있으면 롱노트 구간으로 기록 (SPEC 4.7)
+// 레인 키와 Space를 이 시간 이상 누르고 있으면 롱노트로 기록 (SPEC 4.7)
 // 실제로 손가락으로 누른 시간(벽시계 기준)으로 판단한다. 느리게 재생해도 같은 손동작이 같게 분류되도록.
+// (#7 버그: 예전에는 레인 키만 "영상 시각 0.3초"로 따로 판단해서, 느린 재생에서 길게 눌러도 tap이 됐다)
 export const LONG_PRESS_SEC = 0.25;
-// 이 시간(영상 시각 기준)보다 오래 누르면 hold로 기록 (임시값)
-export const HOLD_MIN_SEC = 0.3;
-// 이 간격 안에 여러 레인을 누르면 chord로 묶음 (임시값)
-export const CHORD_WINDOW_SEC = 0.03;
+
+// 누른 시간(벽시계, 초)으로 롱노트인지 판단
+export function isLongPress(heldSec) {
+  return heldSec >= LONG_PRESS_SEC;
+}
 
 const round3 = (x) => Math.round(x * 1000) / 1000;
 
@@ -19,26 +21,53 @@ export class ChartRecorder {
   constructor(stageId, laneCount = 6) {
     this.stageId = stageId;
     this.pressStart = new Array(laneCount).fill(null);
-    this.presses = [];   // { t, lane, dur }
+    this.presses = [];   // { t, lane, type: 'tap' } 또는 { t, lane, type: 'hold', dur }
     this.beats = [];     // 박자 탭 기록: { t } 또는 { t, dur } (영상 시각, 초)
     this.spaceHold = null;   // Space를 누르고 있는 중이면 { t: 영상 시각, perfMs: 누른 순간 }
     this.playbackRate = 1;
   }
 
   // ----- 레인 키 -----
-  press(lane, timeSec) {
-    this.pressStart[lane] = timeSec;
+  // 누른 순간: 영상 시각과 실제 시각(performance.now 기준 ms)을 기억한다.
+  press(lane, timeSec, perfMs) {
+    if (this.pressStart[lane]) return;
+    this.pressStart[lane] = { t: timeSec, perfMs };
   }
 
-  release(lane, timeSec) {
+  // 뗀 순간: Space와 같은 기준으로 tap / hold를 나눈다. dur는 영상 시각의 차이.
+  release(lane, timeSec, perfMs) {
     const start = this.pressStart[lane];
-    if (start == null) return;
+    if (!start) return null;
     this.pressStart[lane] = null;
-    this.presses.push({ t: start, lane, dur: Math.max(0, timeSec - start) });
+    const entry = isLongPress((perfMs - start.perfMs) / 1000)
+      ? { t: start.t, lane, type: 'hold', dur: Math.max(0, timeSec - start.t) }
+      : { t: start.t, lane, type: 'tap' };
+    this.presses.push(entry);
+    return entry;
+  }
+
+  // 지금 길게 누르고 있는 레인 (화면 표시용)
+  heldLongLanes(perfMs) {
+    return this.pressStart
+      .map((s, lane) => (s && isLongPress((perfMs - s.perfMs) / 1000) ? lane : -1))
+      .filter((lane) => lane >= 0);
   }
 
   get count() {
     return this.presses.length;
+  }
+
+  get tapCount() {
+    return this.presses.filter((p) => p.type === 'tap').length;
+  }
+
+  get holdCount() {
+    return this.presses.filter((p) => p.type === 'hold').length;
+  }
+
+  // 최근 레인 기록 n개 (최신이 앞)
+  recentNotes(n = 6) {
+    return this.presses.slice(-n).reverse();
   }
 
   // ----- 박자 탭 (Space) -----
@@ -54,8 +83,7 @@ export class ChartRecorder {
     const hold = this.spaceHold;
     if (!hold) return null;
     this.spaceHold = null;
-    const heldSec = (perfMs - hold.perfMs) / 1000;
-    const entry = heldSec >= LONG_PRESS_SEC
+    const entry = isLongPress((perfMs - hold.perfMs) / 1000)
       ? { t: hold.t, dur: Math.max(0, timeSec - hold.t) }
       : { t: hold.t };
     this.beats.push(entry);
@@ -68,7 +96,7 @@ export class ChartRecorder {
   }
 
   isLongPressInProgress(perfMs) {
-    return this.spaceHold != null && (perfMs - this.spaceHold.perfMs) / 1000 >= LONG_PRESS_SEC;
+    return this.spaceHold != null && isLongPress((perfMs - this.spaceHold.perfMs) / 1000);
   }
 
   // 누르고 있는 동안의 경과 시간(영상 시각 기준, 초)
@@ -112,33 +140,14 @@ export class ChartRecorder {
     this.spaceHold = null;
   }
 
-  // 레인 기록을 SPEC 4.5의 notes 형식으로 변환
+  // 레인 기록을 SPEC 4.7 notes 형식으로 변환 (tap / hold, 시간순)
+  // 동시에 누른 키는 각각 tap으로 남는다 (채보를 불러올 때 같은 시각의 노트로 처리됨)
   buildNotes() {
-    const sorted = [...this.presses].sort((a, b) => a.t - b.t);
-    const notes = [];
-    let i = 0;
-    while (i < sorted.length) {
-      const first = sorted[i];
-      if (first.dur >= HOLD_MIN_SEC) {
-        notes.push({ t: round3(first.t), lane: first.lane, type: 'hold', dur: round3(first.dur) });
-        i += 1;
-        continue;
-      }
-      // 짧게 누른 키들 중 거의 동시에 누른 것은 chord로 묶는다.
-      const group = [first];
-      let j = i + 1;
-      while (j < sorted.length && sorted[j].t - first.t <= CHORD_WINDOW_SEC && sorted[j].dur < HOLD_MIN_SEC) {
-        if (!group.some((g) => g.lane === sorted[j].lane)) group.push(sorted[j]);
-        j += 1;
-      }
-      if (group.length > 1) {
-        notes.push({ t: round3(first.t), lane: group.map((g) => g.lane).sort((a, b) => a - b), type: 'chord' });
-      } else {
-        notes.push({ t: round3(first.t), lane: first.lane, type: 'tap' });
-      }
-      i = j;
-    }
-    return notes;
+    return [...this.presses]
+      .sort((a, b) => a.t - b.t || a.lane - b.lane)
+      .map((p) => (p.type === 'hold'
+        ? { t: round3(p.t), lane: p.lane, type: 'hold', dur: round3(p.dur) }
+        : { t: round3(p.t), lane: p.lane, type: 'tap' }));
   }
 
   // SPEC 4.7 다운로드 형식

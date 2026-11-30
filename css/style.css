@@ -224,6 +224,27 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .4em; }
 .setting-row input { width: 100%; accent-color: var(--accent); }
 .setting-help { color: var(--muted); font-size: .82rem; margin: 0 0 6px; }
 .settings-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.settings-panel { max-height: calc(100% - 24px); overflow-y: auto; }
+.settings-overlay.is-fixed .settings-panel { max-height: calc(100vh - 24px); }
+
+/* 키 배치 설정 (SPEC 4.1) */
+.key-settings { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+.key-settings h3 { font-size: 1rem; margin: 0 0 8px; }
+.lane-key-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.lane-key-hand { display: flex; align-items: center; gap: 6px; }
+.lane-key-btn {
+  font: inherit; color: var(--ink); background: var(--panel-2); border: 1px solid var(--line);
+  border-radius: 8px; width: 3.4em; height: 3.2em; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1;
+}
+.lane-key-btn:hover, .lane-key-btn:focus-visible { border-color: var(--accent); outline: none; }
+.lane-key-btn.is-capturing { border-color: var(--accent); background: #3b2a12; color: var(--accent); }
+.lane-key-no { font-size: .7rem; color: var(--muted); }
+.lane-key-name { font-size: 1.1rem; font-weight: 800; }
+.lane-key-btn.is-capturing .lane-key-name { font-size: .72rem; }
+.key-message { margin: 8px 0; min-height: 1.4em; }
+.key-message.is-error { color: var(--danger); }
+.btn-small { padding: .3em .8em; font-size: .85rem; }
 
 /* ---------- 플레이 화면 ---------- */
 .scene-play { height: 100vh; overflow: hidden; }
@@ -281,6 +302,8 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .4em; }
 .hold-indicator[hidden] { display: none; }
 .beat-log { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 2px; font-size: .88rem; font-variant-numeric: tabular-nums; }
 .beat-log:empty { display: none; }
+.editor-logs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 1000px) { .editor-logs { grid-template-columns: 1fr; } }
 .beat-kind { display: inline-block; min-width: 3.6em; font-weight: 700; }
 .beat-tap .beat-kind { color: var(--muted); }
 .beat-long .beat-kind { color: var(--accent); }
