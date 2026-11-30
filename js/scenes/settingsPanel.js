@@ -1,4 +1,4 @@
-// 설정 패널: 싱크 오프셋(ms), 스크롤 속도 (SPEC 4.3), 레인 키 배치 (SPEC 4.1)
+// 설정 패널: 싱크 오프셋(ms), 스크롤 속도 (SPEC 4.3), 키음 켜기·음량 (SPEC 4.6), 레인 키 배치 (SPEC 4.1)
 // 지도 메뉴에서는 화면 전체 위에, 플레이 중에는 레인 영역 안에만 띄운다(유튜브 영상을 가리지 않기 위해).
 
 import { h } from '../util/dom.js';
@@ -27,6 +27,19 @@ export function openSettingsPanel(host, ctx, { fixed = false, onClose } = {}) {
       h('label', { for: `setting-${key}` }, label),
       input,
       output,
+    );
+  }
+
+  // ----- 키음 켜기 (SPEC 4.6): 바꾸면 바로 저장·반영 -----
+  function keysoundToggleRow() {
+    const input = h('input', { type: 'checkbox', id: 'setting-keysoundEnabled' });
+    input.checked = current.keysoundEnabled;
+    input.addEventListener('change', () => ctx.settings.set({ keysoundEnabled: input.checked }));
+    sliderRefreshers.push(() => { input.checked = ctx.settings.get().keysoundEnabled; });
+    return h('div', { class: 'setting-row setting-check' },
+      h('label', { for: 'setting-keysoundEnabled' }, '키음 켜기'),
+      input,
+      h('output', {}, ''),
     );
   }
 
@@ -121,6 +134,9 @@ export function openSettingsPanel(host, ctx, { fixed = false, onClose } = {}) {
     sliderRow('offsetMs', '싱크 오프셋', (v) => `${v > 0 ? '+' : ''}${v} ms`),
     h('p', { class: 'setting-help' }, '+로 올리면 노트와 판정이 늦어집니다. 키를 늦게 누르는 것처럼 판정되면 +쪽으로 옮겨 보세요.'),
     sliderRow('scrollSpeed', '스크롤 속도', (v) => `×${Number(v).toFixed(1)}`),
+    keysoundToggleRow(),
+    sliderRow('keysoundVolume', '키음 음량', (v) => `${Math.round(v)}`),
+    h('p', { class: 'setting-help' }, '장단 노트(덩·쿵·덕·기덕·더러러러)를 맞히면 장구 소리가 납니다.'),
     keySection,
     h('div', { class: 'settings-actions' },
       h('button', { type: 'button', class: 'btn', onClick: resetDefaults }, '전체 기본값'),

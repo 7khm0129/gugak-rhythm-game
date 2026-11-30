@@ -45,6 +45,7 @@ export class Judge {
 
   // 키를 눌렀을 때: 그 레인에서 판정 창 안에 있는 가장 이른 노트를 처리한다.
   press(lane, timeSec) {
+    this.lastHitNote = null;
     for (const note of this.notes) {
       if (note.lane !== lane || note.state !== 'pending') continue;
       const error = timeSec - note.t;
@@ -52,6 +53,7 @@ export class Judge {
       if (error > JUDGE_WINDOWS.GOOD) continue;         // 이미 지나간 노트는 update()가 MISS 처리
       const name = gradeByTimingError(error);
       this.recordResult(name, lane, error);
+      this.lastHitNote = note;   // 방금 맞힌 노트 (키음 등에서 씀, 판정 규칙과 무관)
       if (note.type === 'hold') {
         note.state = 'holding';
         this.holdingByLane[lane] = note;

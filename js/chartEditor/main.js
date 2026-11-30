@@ -14,6 +14,7 @@ import { computeLaneLayout, drawPlayFrame, BASE_SCROLL_PX_PER_SEC, LANE_COUNT } 
 import { isLongPress } from '../engine/chartRecorder.js';
 import { describeYoutubeError } from '../engine/youtubePlayer.js';
 import { loadChartIndex, DEFAULT_DIFFICULTIES } from '../engine/chart.js';
+import { KeysoundPlayer } from '../engine/keysoundPlayer.js';
 import { openSettingsPanel } from '../scenes/settingsPanel.js';
 import { parseChartFile, serializeChart, downloadJson } from './chartFile.js';
 import { ChartDocument, MIN_HOLD_SEC } from './chartDocument.js';
@@ -64,6 +65,11 @@ const snap = (t) => (ui.snapOn ? snapTime(t, doc, ui.division) : round3(t));
 // 롱노트 끝: 스냅이 켜져 있으면 격자선에 (시작과 같은 선이면 다음 선), 꺼져 있으면 그대로
 const holdEnd = (start, rawEnd) => (ui.snapOn ? snapHoldEnd(start, rawEnd, doc, ui.division) : Math.max(start + MIN_HOLD_SEC, round3(rawEnd)));
 const metronome = new Metronome();
+// 장구 키음: 테스트 플레이에서 게임과 같은 설정(켜기·음량)으로 낸다 (SPEC 4.6)
+const keysound = new KeysoundPlayer();
+const applyKeysoundSettings = (s) => { keysound.setEnabled(s.keysoundEnabled); keysound.setVolume(s.keysoundVolume); };
+applyKeysoundSettings(settings.get());
+settings.onChange(applyKeysoundSettings);
 const laneLabels = () => settings.get().laneKeys.map(keyCodeLabel);
 const zoom = () => ZOOM_STEPS[ui.zoomIndex];
 
@@ -423,6 +429,8 @@ attachMouseEditing({
 // ---------- 테스트 플레이 ----------
 function startTest() {
   if (!doc.isLoaded || test || !playback.ready) return;
+  // 키음: 사용자 입력(P 키·버튼) 안에서 AudioContext를 켜고, 소리 파일을 미리 불러 둔다
+  if (doc.notes.some((n) => n.sound)) { keysound.ensureContext(); keysound.preload(); }
   const returnTo = playback.now();
   const startChart = Math.max(0, toChart(returnTo) - TEST_LEAD_IN_SEC);
   test = { session: new TestPlaySession(doc.notes, startChart), returnTo };
@@ -462,6 +470,7 @@ const laneInput = listenLaneKeys(() => settings.get().laneKeys, {
     if (test) {
       const name = test.session.press(lane, chartTime);
       if (name) hitEffects.push({ lane, atPerf: performance.now(), name });
+      if (name && name !== 'MISS') keysound.play(test.session.takeHitSound());
       return;
     }
     if (playback.isPlaying && doc.isLoaded) liveHolds[lane] = { t: chartTime, perf: ts };
@@ -513,7 +522,7 @@ function copySelection() {
   const sel = doc.selectedNotes();
   if (!sel.length) return;
   const base = Math.min(...sel.map((n) => n.t));
-  ui.clipboard = sel.map((n) => ({ dt: n.t - base, lane: n.lane, type: n.type, dur: n.dur }));
+  ui.clipboard = sel.map((n) => ({ dt: n.t - base, lane: n.lane, type: n.type, dur: n.dur, sound: n.sound }));
   setMessage(`노트 ${sel.length}개 복사`);
 }
 
@@ -523,7 +532,7 @@ function pasteAtCursor() {
   doc.change((d) => {
     d.selection.clear();
     for (const c of ui.clipboard) {
-      const note = d.addNote({ t: base + c.dt, lane: c.lane, type: c.type, dur: c.dur });
+      const note = d.addNote({ t: base + c.dt, lane: c.lane, type: c.type, dur: c.dur, sound: c.sound });
       if (note) d.selection.add(note.id);
     }
   });
@@ -761,4 +770,4 @@ async function boot() {
 boot();
 
 // 시험·디버그용
-window.__chartEditor = { doc, playback, ui, metronome, get test() { return test; }, startTest, endTest };
+window.__chartEditor = { doc, playback, ui, metronome, keysound, get test() { return test; }, startTest, endTest };

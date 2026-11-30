@@ -56,6 +56,9 @@ export function mount(root, ctx) {
         )),
       ),
       h('section', { class: 'info-section' }, h('h3', {}, '악기 연주 음원'), genericList(credits.instrumentSamples)),
+      // 장구 키음 (SPEC 4.6): credits.json의 keysounds (객체 하나 또는 목록)
+      h('section', { class: 'info-section' }, h('h3', {}, '장구 키음'),
+        genericList(Array.isArray(credits.keysounds) ? credits.keysounds : (credits.keysounds ? [credits.keysounds] : []))),
       h('section', { class: 'info-section' },
         h('h3', {}, '참고 자료'),
         REFERENCE_CATEGORIES.map(({ key, title }) => h('div', { class: 'reference-category' },

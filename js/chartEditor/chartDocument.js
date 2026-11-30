@@ -142,8 +142,9 @@ export class ChartDocument {
   }
 
   // ----- 노트 -----
-  addNote({ t, lane, type = 'tap', dur }) {
+  addNote({ t, lane, type = 'tap', dur, sound }) {
     const note = { id: this.nextId++, t: Math.max(0, t), lane: clampLane(lane), type };
+    if (sound) note.sound = sound;   // 장구 키음 (복사·붙여넣기 때 함께 옮김)
     if (type === 'hold') note.dur = Math.max(MIN_HOLD_SEC, dur || 0.5);
     // 같은 레인·같은 시각(1ms 이내)에 이미 노트가 있으면 추가하지 않는다
     if (this.notes.some((n) => n.lane === note.lane && Math.abs(n.t - note.t) < 0.001)) return null;

@@ -13,8 +13,9 @@ export class TestPlaySession {
     // 시작 시각 이후의 노트만 판정한다 (그 전 노트는 시작하자마자 MISS가 되므로)
     const playable = notes
       .filter((n) => n.t >= startChartTime)
-      .map((n) => ({ id: n.id, t: n.t, lane: n.lane, type: n.type, dur: n.type === 'hold' ? n.dur : 0, chord: false }));
+      .map((n) => ({ id: n.id, t: n.t, lane: n.lane, type: n.type, dur: n.type === 'hold' ? n.dur : 0, chord: false, sound: n.sound }));
     this.judge = new Judge(playable, LANE_COUNT);
+    this.soundedKeys = new Set();   // 키음을 낸 (시각, 소리) — 덩처럼 같은 시각 여러 레인은 한 번만
     this.results = new Map();   // 노트 id → { name, atPerf }
     this.startChartTime = startChartTime;
     const last = playable[playable.length - 1];
@@ -41,6 +42,17 @@ export class TestPlaySession {
     const name = this.judge.press(lane, chartTime);
     this.collect(name);
     return name;
+  }
+
+  // 방금 맞힌 노트의 키음 이름 (없거나 같은 시각에 이미 냈으면 null). 편집기 안에서는 chord가
+  // 레인별 tap으로 펼쳐져 있으므로 "같은 시각 + 같은 소리"를 한 묶음으로 본다.
+  takeHitSound() {
+    const note = this.judge.lastHitNote;
+    if (!note?.sound) return null;
+    const key = `${Math.round(note.t * 1000)}|${note.sound}`;
+    if (this.soundedKeys.has(key)) return null;
+    this.soundedKeys.add(key);
+    return note.sound;
   }
 
   release(lane, chartTime) {

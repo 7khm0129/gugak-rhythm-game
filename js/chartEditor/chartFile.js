@@ -6,7 +6,7 @@
 //      - notes에 chord(레인 배열)가 있는 예전 녹화 파일도 지원
 // 편집기 안에서는 chord를 레인별 tap으로 펼쳐서 다루고, 저장할 때 같은 시각의 tap을 다시 chord로 묶는다.
 
-import { normalizeSection } from '../engine/chart.js';
+import { normalizeSection, NOTE_SOUNDS } from '../engine/chart.js';
 import { MIN_BPM, MAX_BPM } from './timingMath.js';
 
 export const LANE_COUNT = 6;
@@ -40,20 +40,22 @@ export function parseChartFile(json) {
     beats.push(Number.isFinite(dur) && dur > 0 ? { t, dur } : { t });
   }
 
+  // 노트의 sound(장구 키음, SPEC 4.5)는 그대로 보존한다. chord를 펼친 tap들은 모두 같은 sound를 가진다.
+  const withSound = (note, raw) => (NOTE_SOUNDS.includes(raw.sound) ? { ...note, sound: raw.sound } : note);
   const notes = [];
   for (const raw of json.notes || []) {
     const t = Number(raw?.t);
     if (!Number.isFinite(t)) continue;
     if (raw.type === 'chord' || Array.isArray(raw.lane)) {
       const lanes = Array.isArray(raw.lane) ? raw.lane : [raw.lane];
-      for (const lane of new Set(lanes)) if (isValidLane(lane)) notes.push({ t, lane, type: 'tap' });
+      for (const lane of new Set(lanes)) if (isValidLane(lane)) notes.push(withSound({ t, lane, type: 'tap' }, raw));
       continue;
     }
     if (!isValidLane(raw.lane)) continue;
     const dur = Number(raw.dur);
-    notes.push(raw.type === 'hold' && Number.isFinite(dur) && dur > 0
+    notes.push(withSound(raw.type === 'hold' && Number.isFinite(dur) && dur > 0
       ? { t, lane: raw.lane, type: 'hold', dur }
-      : { t, lane: raw.lane, type: 'tap' });
+      : { t, lane: raw.lane, type: 'tap' }, raw));
   }
 
   const timing = (Array.isArray(json.timing) ? json.timing : [])
@@ -95,21 +97,25 @@ export function serializeChart({ stageId, version, offsetMs, section, timing, be
       .map((b) => (b.dur ? { t: round3(b.t), dur: round3(b.dur) } : { t: round3(b.t) }));
   }
 
-  // 같은 시각(1ms 단위)의 tap을 모아 chord로 만든다
+  // 같은 시각(1ms 단위)의 tap을 모아 chord로 만든다. sound는 묶음 안에서 처음 나온 것을 붙인다
+  // (같은 시각에는 sound가 한 노트에만 붙는 규칙, SPEC 4.5).
   const tapsByTime = new Map();
   const result = [];
+  const addSound = (note, sound) => (sound ? { ...note, sound } : note);
   for (const n of notes) {
     const t = round3(n.t);
     if (n.type === 'hold') {
-      result.push({ t, lane: n.lane, type: 'hold', dur: round3(n.dur) });
+      result.push(addSound({ t, lane: n.lane, type: 'hold', dur: round3(n.dur) }, n.sound));
     } else {
-      if (!tapsByTime.has(t)) tapsByTime.set(t, new Set());
-      tapsByTime.get(t).add(n.lane);
+      if (!tapsByTime.has(t)) tapsByTime.set(t, { lanes: new Set(), sound: null });
+      const group = tapsByTime.get(t);
+      group.lanes.add(n.lane);
+      if (!group.sound && n.sound) group.sound = n.sound;
     }
   }
-  for (const [t, laneSet] of tapsByTime) {
-    const lanes = [...laneSet].sort((a, b) => a - b);
-    result.push(lanes.length > 1 ? { t, lane: lanes, type: 'chord' } : { t, lane: lanes[0], type: 'tap' });
+  for (const [t, group] of tapsByTime) {
+    const lanes = [...group.lanes].sort((a, b) => a - b);
+    result.push(addSound(lanes.length > 1 ? { t, lane: lanes, type: 'chord' } : { t, lane: lanes[0], type: 'tap' }, group.sound));
   }
   const firstLane = (n) => (Array.isArray(n.lane) ? n.lane[0] : n.lane);
   result.sort((a, b) => a.t - b.t || firstLane(a) - firstLane(b));

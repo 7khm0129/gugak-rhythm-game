@@ -83,8 +83,14 @@ export async function loadChart(stageId, difficulty = null, laneCount = 6) {
   return normalizeChart(json, laneCount);
 }
 
+// 장구 키음 이름 (SPEC 4.5 노트의 sound). 이 밖의 값은 무시한다.
+export const NOTE_SOUNDS = ['deong', 'kung', 'deok', 'deo', 'gideok', 'deoreoreo'];
+
 // 채보를 게임이 쓰기 좋은 형태로 바꾼다.
 // - chord(여러 레인 동시치기)는 레인마다 하나씩 tap 노트로 펼치고 chord 표시를 남긴다.
+//   펼친 tap들은 같은 chordId(원래 chord 묶음 번호)와 같은 sound를 가진다.
+//   → 플레이 화면은 같은 chordId 중 처음 맞힌 키에서만 키음을 한 번 낸다 (덩이 두 번 나지 않게).
+// - sound(장구 키음)는 tap·hold·chord 모두 그대로 옮긴다. hold는 시작 판정 때 소리를 낸다.
 // - 잘못된 노트(시간·레인 이상)는 건너뛴다.
 // - 시간순으로 정렬한다.
 export function normalizeChart(json, laneCount = 6) {
@@ -94,19 +100,20 @@ export function normalizeChart(json, laneCount = 6) {
   (json?.notes || []).forEach((raw, index) => {
     const t = Number(raw.t);
     if (!Number.isFinite(t)) return;
+    const sound = NOTE_SOUNDS.includes(raw.sound) ? raw.sound : null;
     if (raw.type === 'chord') {
       const lanes = Array.isArray(raw.lane) ? raw.lane : [raw.lane];
       lanes.filter(isValidLane).forEach((lane) => {
-        notes.push({ t, lane, type: 'tap', dur: 0, chord: true, chordId: index });
+        notes.push({ t, lane, type: 'tap', dur: 0, chord: true, chordId: index, sound });
       });
       return;
     }
     if (!isValidLane(raw.lane)) return;
     const dur = Number(raw.dur);
     if (raw.type === 'hold' && Number.isFinite(dur) && dur > 0) {
-      notes.push({ t, lane: raw.lane, type: 'hold', dur, chord: false });
+      notes.push({ t, lane: raw.lane, type: 'hold', dur, chord: false, sound });
     } else {
-      notes.push({ t, lane: raw.lane, type: 'tap', dur: 0, chord: false });
+      notes.push({ t, lane: raw.lane, type: 'tap', dur: 0, chord: false, sound });
     }
   });
 

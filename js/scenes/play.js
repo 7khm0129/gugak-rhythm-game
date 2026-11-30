@@ -31,6 +31,8 @@ export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) 
   }
 
   const isEditor = mode === 'editor';
+  // 키음용 AudioContext는 사용자 입력 안에서 켜야 한다. 이 화면은 난이도 버튼 클릭(또는 Enter) 안에서 열린다.
+  if (!isEditor) ctx.keysound.ensureContext();
   // 재생 구간: stages.json의 startSec/endSec. 채보에 section이 있으면 채보를 불러온 뒤 그 구간으로 바꾼다 (SPEC 4.5)
   let startSec = youtube.startSec ?? 0;
   let endSec = youtube.endSec ?? null;
@@ -120,6 +122,18 @@ export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) 
   let judge = null;
   let freeMode = false;
   let difficultyName = null;   // 난이도 이름 (예: 보통)
+
+  // ----- 장구 키음 (SPEC 4.6) -----
+  // 덩(chord)은 레인마다 펼쳐져 있으므로, 같은 chordId 중 처음 맞힌 키에서만 한 번 낸다.
+  const soundedChords = new Set();
+  function playNoteSound(note) {
+    if (!note?.sound || isEditor || freeMode) return;
+    if (note.chord) {
+      if (soundedChords.has(note.chordId)) return;
+      soundedChords.add(note.chordId);
+    }
+    ctx.keysound.play(note.sound);   // 판정이 난 순간 바로 재생 (예약 없음)
+  }
   let pressCount = 0;
   let autoplayTimer = 0;
   const recorder = isEditor ? new ChartRecorder(stage.id, LANE_COUNT) : null;
@@ -219,6 +233,8 @@ export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) 
         // 누른 순간(이벤트 timeStamp)의 영상 시각으로 판정한다.
         const result = judge.press(lane, clock.timeAt(eventTimeMs) - offsetSec());
         if (result) addHitEffect(lane, result);
+        // 장구 키음: 맞혔을 때(PERFECT·GREAT·GOOD)만, sound가 있는 노트만 (SPEC 4.6)
+        if (result && result !== 'MISS') playNoteSound(judge.lastHitNote);
       } else {
         addHitEffect(lane, null);   // 자유 연주 모드
       }
@@ -296,6 +312,7 @@ export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) 
   function restartPlay() {
     closePauseMenu();
     judge = chartNotes ? new Judge(chartNotes, LANE_COUNT) : null;
+    soundedChords.clear();
     recorder?.reset();
     updateEditorStats();
     pressCount = 0;
@@ -473,6 +490,11 @@ export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) 
     setStatus('영상 준비 중…');
     const chart = isEditor ? null : await loadChart(stage.id, difficulty, LANE_COUNT);
     if (destroyed) return;
+    // 키음이 있는 채보면 소리 6종을 플레이 전에 미리 불러온다
+    if (chart?.notes.some((n) => n.sound)) {
+      await ctx.keysound.preload();
+      if (destroyed) return;
+    }
     // 난이도 이름과 색 단계 (쉬움 0 → 익스트림 3)
     if (chart && difficulty) {
       const index = await loadChartIndex();
@@ -519,7 +541,7 @@ export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) 
   start();
 
   // 시험·디버그용 (?debug=1 없이도 콘솔에서 상태 확인 가능)
-  window.__gugakPlay = { get phase() { return phase; }, get clock() { return clock; }, get player() { return player; }, get judge() { return judge; } };
+  window.__gugakPlay = { get phase() { return phase; }, get clock() { return clock; }, get player() { return player; }, get judge() { return judge; }, get keysound() { return ctx.keysound; } };
 
   // ---------- 정리 ----------
   return () => {

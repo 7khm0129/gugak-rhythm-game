@@ -3,6 +3,7 @@
 
 import { h } from './util/dom.js';
 import { createSettingsStore } from './engine/settings.js';
+import { KeysoundPlayer } from './engine/keysoundPlayer.js';
 import * as mapScene from './scenes/map.js';
 import * as stageInfoScene from './scenes/stageInfo.js';
 import * as playScene from './scenes/play.js';
@@ -44,6 +45,7 @@ const gameContext = {
   instrumentsData: null,
   mapTab: 'map',   // 지도 화면에서 마지막으로 본 탭 ('map' | 'instruments')
   settings: createSettingsStore(),
+  keysound: new KeysoundPlayer(),   // 장구 키음 (SPEC 4.6)
   // ?editor=1 이면 채보 녹화 모드 (SPEC 4.7)
   editorMode: new URLSearchParams(location.search).get('editor') === '1',
   go: goToScene,
@@ -74,6 +76,13 @@ async function boot() {
     showBootError(`데이터 파일을 읽지 못했습니다: ${err.message}`);
     return;
   }
+  // 키음 설정(켜기·음량)을 적용하고, 설정이 바뀌면 바로 반영 (일시정지 메뉴에서 바꿔도)
+  const applyKeysoundSettings = (s) => {
+    gameContext.keysound.setEnabled(s.keysoundEnabled);
+    gameContext.keysound.setVolume(s.keysoundVolume);
+  };
+  applyKeysoundSettings(gameContext.settings.get());
+  gameContext.settings.onChange(applyKeysoundSettings);
   goToScene('map');
 }
 

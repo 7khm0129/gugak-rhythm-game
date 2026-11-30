@@ -3,7 +3,7 @@
 > 이 문서는 게임의 **기준 문서**다. 기획 변경은 별도 채팅에서 정리되어 "작업 요청" 형태로 전달되며, 그때마다 이 문서를 먼저 고친 뒤 구현한다.
 > 스테이지별 국악 문구(토리, 이야기, 악기 설명 등)는 `data/stages.json`이 기준이다.
 >
-> 버전: v1.2 (2026-12-01)
+> 버전: v1.3 (2026-12-01)
 
 **상태 표시**: ✅ 확정 · 🟡 초안(바뀔 수 있음, 임의로 확정하지 말 것) · ⬜ 미정(필요하면 임시값을 쓰고 보고)
 
@@ -146,6 +146,10 @@
   - `beats`: 녹화 모드에서 Space로 찍은 박 기록 (편집 참고용).
   - `timing`: 채보 편집기의 BPM 격자. 항목마다 `t`(그 구간의 첫 박 = 마디 시작, 영상 시각 초), `bpm`, `beatsPerMeasure`(마디당 박 수). 다음 구간이 시작될 때까지 그 BPM으로 박선을 계산하고, 새 구간에서 마디·박선이 다시 시작된다. 국악 녹음은 템포가 바뀔 수 있어서 구간을 여러 개 둘 수 있다.
   - 그 밖의 항목(예: 초안의 `meta`)은 편집기가 그대로 보존한다.
+- 노트의 선택 항목 `sound`: 장단 노트에 붙는 장구 키음 이름 (4.6).
+  - 값: `"deong"` | `"kung"` | `"deok"` | `"deo"` | `"gideok"` | `"deoreoreo"`. 소리 파일은 `assets/keysounds/{sound}.wav`.
+  - 같은 시각에는 한 노트에만 붙는다 (덩은 chord 하나에, 더러러러는 첫 타에만).
+  - 예: `{ "t": 14.00, "lane": [0, 3], "type": "chord", "sound": "deong" }`
 
 ```json
 {
@@ -177,8 +181,15 @@
   - 예전 형식(`"charts": ["gyeonggi"]`, 파일 `data/charts/gyeonggi.json`)도 계속 읽는다.
 - 채보 파일이 없으면 **자유 연주 모드**로 동작한다. 노트 없이 영상이 재생되고, 키를 누르면 레인이 빛난다.
 
-### 4.6 (삭제) 키음
-- 이 게임은 키음을 쓰지 않는다. 노트를 칠 때 소리는 나지 않고, 시각 효과(레인 빛남, 판정 글자, 타격 이펙트)만 낸다.
+### 4.6 키음 🟡
+- **장단 노트에만** 장구 키음이 난다 (`sound`가 있는 노트, 4.5).
+- 노트를 맞혔을 때(PERFECT·GREAT·GOOD)만 소리가 난다. MISS와 빈 키 입력은 소리가 없다. `sound`가 없는 노트도 소리가 없다.
+- 덩(chord)은 펼쳐진 여러 레인 중 처음 맞힌 키에서 한 번만 낸다. hold에 `sound`가 있으면 시작 판정 때 낸다.
+- 키를 누르고 판정이 난 그 순간 바로 재생한다(예약 없음). 동시에 나는 소리는 최대 8개로 제한한다.
+- Web Audio API로 재생한다. 6개 소리 파일은 플레이 시작 전에 미리 불러오고, `AudioContext`는 사용자 입력 때 다시 켠다.
+- 설정에서 "키음 켜기"(기본 켬)와 "키음 음량"(0~100, 기본 70)을 바꿀 수 있다. 일시정지 메뉴에서 바꿔도 바로 반영된다.
+- 자유 연주 모드와 녹화 모드는 키음이 없다. 시각 효과(레인 빛남, 판정 글자, 타격 이펙트)는 그대로.
+- 채보 편집기의 테스트 플레이도 같은 설정으로 키음을 낸다.
 
 ### 4.7 채보 녹화 모드 🟡
 - `?editor=1`로 진입한다.
@@ -237,7 +248,7 @@
 ---
 
 ## 5. 크레딧 ✅
-- `data/credits.json`의 내용을 표시한다: 영상 출처와 공연·연주자 정보, 참고 자료, AI 활용 내역.
+- `data/credits.json`의 내용을 표시한다: 영상 출처와 공연·연주자 정보, 장구 키음(`keysounds`), 참고 자료, AI 활용 내역.
 - 각 스테이지 설명 화면에도 해당 영상의 공연·연주자 정보를 표시한다.
 - ⬜ 도감(클리어하면 카드 등록, 원곡 링크와 추천)은 나중에 만든다.
 
@@ -258,7 +269,7 @@
 - **외부 스크립트**: 유튜브 IFrame Player API(`https://www.youtube.com/iframe_api`) **하나만** 허용한다. 그 밖의 라이브러리와 CDN은 쓰지 않는다.
 - **로컬 실행**: 유튜브 임베드는 HTTP Referer가 필요해서 `file://`로는 동작하지 않는다. 항상 `python3 -m http.server 8000`으로 띄운다.
 - **렌더링**: 플레이 화면은 Canvas 2D, 나머지 화면은 DOM으로 만든다.
-- **저장**: `localStorage`에 설정(싱크 오프셋, 스크롤 속도, 키 배치)을 저장한다. 접근은 try/catch로 감싼다.
+- **저장**: `localStorage`에 설정(싱크 오프셋, 스크롤 속도, 키 배치, 키음 켜기·음량)을 저장한다. 접근은 try/catch로 감싼다.
 - **키 충돌 주의**: 유튜브 플레이어 단축키 J(10초 뒤로), K(재생/정지), L(10초 앞으로)가 게임 키와 겹친다.
   - `playerVars`에 `disablekb: 1`을 넣는다.
   - 플레이 중에는 키보드 포커스가 iframe으로 가지 않게 한다.
@@ -274,7 +285,7 @@
 ├─ js/
 │  ├─ main.js            # 화면 전환
 │  ├─ scenes/            # map(+koreaMapShape, stageColors), stageInfo, difficultySelect, play(녹화 모드 포함), result, credits, instrumentsTab, settingsPanel
-│  ├─ engine/            # youtubeClock(영상 기준 시계), youtubePlayer, input, judge, chart, chartRecorder, renderer, samplePlayer(악기 탭), keyBindings, settings
+│  ├─ engine/            # youtubeClock(영상 기준 시계), youtubePlayer, input, judge, chart, chartRecorder, renderer, samplePlayer(악기 탭), keysoundPlayer(장구 키음), keyBindings, settings
 │  ├─ util/dom.js
 │  └─ chartEditor/       # 채보 편집기 전용 (4.8)
 ├─ data/
@@ -283,7 +294,8 @@
 │  ├─ instruments.json
 │  └─ charts/            # index.json(채보 목록), {stageId}/{difficulty}.json
 └─ assets/
-   └─ instruments/{id}.mp3
+   ├─ instruments/{id}.mp3
+   └─ keysounds/{sound}.wav   # 장구 키음 6종 (4.6)
 ```
 
 ---
@@ -332,3 +344,4 @@
 | v1.0 | 2026-12-01 | #10 | 2.2 난이도 선택(쉬움·보통·어려움·익스트림) 흐름·플레이 화면 표시·결과 화면 버튼, 4.5 채보 위치 `data/charts/{stageId}/{difficulty}.json`과 새 `index.json` 형식(예전 형식도 읽음), `section` 우선·게임이 안 쓰는 필드 보존, 4.8 편집기 난이도 칸과 `{difficulty}.json` 다운로드 |
 | v1.1 | 2026-12-01 | #10 후속 (채팅) | 2.3 설명 항목에 `jangdan`(장단 이름·박 수·구음) 추가, 4.4·9·10장 장단 상태 갱신, 4.8 다운로드 파일 이름 `{difficulty}.json`으로 통일, 7장 폴더 구조를 현재 파일에 맞춤 |
 | v1.2 | 2026-12-01 | #10 후속 (채팅) | 기믹 기획을 장단 기반 채보로 교체: 1장 핵심 아이디어, 3장 '기믹 악기' 열 → '장단' 열, 4.2 스테이지별 기믹 목록 → 장단 노트 규칙·난이도 구성 |
+| v1.3 | 2026-12-01 | #12 | 4.6을 "키음"으로 다시 씀(장단 노트만, 맞혔을 때만, 켜고 끄기·음량), 4.5 노트에 `sound` 추가, 5장 크레딧에 장구 키음, 7장 저장 항목·폴더 구조에 키음 추가 |
