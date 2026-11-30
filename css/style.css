@@ -258,7 +258,7 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .4em; }
 }
 .lane-canvas { display: block; width: 100%; height: 100%; outline: none; }
 .mode-badge {
-  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  position: absolute; top: 40px; left: 50%; transform: translateX(-50%);
   background: rgba(31, 26, 23, .9); border: 1px solid var(--accent); color: var(--accent);
   padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; white-space: nowrap;
   pointer-events: none;
@@ -294,7 +294,7 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .4em; }
 .editor-rates { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
 .btn-rate { padding: .25em .8em; }
 .hold-indicator {
-  position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
+  position: absolute; top: 76px; left: 50%; transform: translateX(-50%);
   background: #3b2a12; border: 2px solid var(--accent); color: var(--accent);
   padding: 6px 16px; border-radius: 999px; font-weight: 800; white-space: nowrap;
   font-variant-numeric: tabular-nums; pointer-events: none;
@@ -308,6 +308,53 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .4em; }
 .beat-tap .beat-kind { color: var(--muted); }
 .beat-long .beat-kind { color: var(--accent); }
 .btn-rate.is-active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+/* ---------- 난이도 (SPEC 2.2): 쉬움 초록 → 보통 파랑 → 어려움 주황 → 익스트림 빨강 ---------- */
+:root {
+  --diff-0: #6fcf8e;
+  --diff-1: #6eaaff;
+  --diff-2: #f0a24a;
+  --diff-3: #e0566a;
+}
+.difficulty-panel { width: min(560px, calc(100% - 24px)); }
+.difficulty-panel h2 { margin-bottom: 12px; }
+.difficulty-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 8px; }
+.difficulty-btn {
+  --c: var(--muted);
+  font: inherit; color: var(--ink); background: var(--panel-2); cursor: pointer;
+  border: 2px solid var(--c); border-radius: 12px; padding: 14px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 108px; justify-content: center;
+}
+.difficulty-btn.diff-0 { --c: var(--diff-0); }
+.difficulty-btn.diff-1 { --c: var(--diff-1); }
+.difficulty-btn.diff-2 { --c: var(--diff-2); }
+.difficulty-btn.diff-3 { --c: var(--diff-3); }
+.difficulty-btn.diff-free { --c: var(--accent); grid-column: 1 / -1; }
+.difficulty-btn:hover:not(:disabled), .difficulty-btn:focus-visible {
+  background: color-mix(in srgb, var(--c) 22%, var(--panel-2)); outline: none; transform: translateY(-2px);
+}
+.difficulty-btn:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent); }
+.difficulty-btn.is-unavailable { opacity: .35; cursor: not-allowed; border-style: dashed; }
+.difficulty-step { color: var(--c); font-size: .8rem; letter-spacing: .05em; }
+.difficulty-name { font-size: 1.2rem; font-weight: 800; color: var(--c); }
+.difficulty-count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .difficulty-list { grid-template-columns: repeat(2, 1fr); } }
+
+.difficulty-chip {
+  --c: var(--accent);
+  display: inline-block; padding: .05em .7em; border-radius: 999px; font-weight: 800; font-size: .85rem;
+  border: 1px solid var(--c); color: var(--c); vertical-align: middle;
+}
+.difficulty-chip.diff-0 { --c: var(--diff-0); }
+.difficulty-chip.diff-1 { --c: var(--diff-1); }
+.difficulty-chip.diff-2 { --c: var(--diff-2); }
+.difficulty-chip.diff-3 { --c: var(--diff-3); }
+.difficulty-chip:empty { display: none; }
+.play-title {
+  position: absolute; top: 10px; left: 12px; font-weight: 700; font-size: .9rem; color: var(--ink);
+  pointer-events: none; text-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+}
+.result-difficulty { margin: 0 0 4px; }
 
 /* ---------- 결과 화면 ---------- */
 .result-screen { max-width: 560px; margin: 8vh auto; padding: 0 24px; text-align: center; }

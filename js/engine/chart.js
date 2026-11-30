@@ -1,29 +1,80 @@
 // 채보 로딩 (SPEC 4.5)
-// 파일: data/charts/{stageId}.json
-// 노트 시간 t는 영상 시각(초, 영상 처음 기준). BPM이나 박 단위를 쓰지 않는다.
+// 파일: data/charts/{stageId}/{difficulty}.json  (예전 위치 data/charts/{stageId}.json 도 읽음)
+// 노트 시간 t는 영상 시각(초, 영상 처음 기준).
 // 파일이 없으면 null을 돌려주고, 플레이 화면은 자유 연주 모드로 동작한다.
 //
-// 채보 목록: data/charts/index.json 의 "charts" 배열에 있는 스테이지만 채보 파일을 요청한다.
+// 채보 목록: data/charts/index.json 에 있는 채보만 요청한다.
 // (없는 파일을 요청하면 배포본 콘솔에 404 에러가 찍히기 때문)
-// 새 채보를 넣을 때는 파일을 넣고 index.json의 charts에 스테이지 id를 추가한다.
+//   새 형식: { "difficulties": [{id, label}...], "charts": { "gyeonggi": ["easy", "normal", ...] } }
+//   예전 형식: { "charts": ["gyeonggi"] }  → data/charts/gyeonggi.json (난이도 없음)
 
-async function listAvailableCharts() {
-  try {
-    const res = await fetch('data/charts/index.json', { cache: 'no-cache' });
-    if (!res.ok) return [];
-    const json = await res.json();
-    return Array.isArray(json.charts) ? json.charts : [];
-  } catch {
-    return [];
+// 난이도 기본 목록 (index.json에 difficulties가 없을 때)
+export const DEFAULT_DIFFICULTIES = [
+  { id: 'easy', label: '쉬움' },
+  { id: 'normal', label: '보통' },
+  { id: 'hard', label: '어려움' },
+  { id: 'extreme', label: '익스트림' },
+];
+
+let indexPromise = null;
+
+// index.json을 읽어 { difficulties, byStage: {stageId: [난이도 id]}, legacy: Set(stageId) } 로 정리
+export function loadChartIndex() {
+  if (!indexPromise) {
+    indexPromise = (async () => {
+      let json = {};
+      try {
+        const res = await fetch('data/charts/index.json', { cache: 'no-cache' });
+        if (res.ok) json = await res.json();
+      } catch { /* 목록이 없으면 채보 없음 */ }
+      const difficulties = Array.isArray(json.difficulties) && json.difficulties.length
+        ? json.difficulties.filter((d) => d && typeof d.id === 'string').map((d) => ({ id: d.id, label: d.label || d.id }))
+        : DEFAULT_DIFFICULTIES;
+      const byStage = {};
+      const legacy = new Set();
+      if (Array.isArray(json.charts)) {
+        json.charts.forEach((id) => legacy.add(id));            // 예전 형식
+      } else if (json.charts && typeof json.charts === 'object') {
+        for (const [stageId, list] of Object.entries(json.charts)) {
+          if (Array.isArray(list)) byStage[stageId] = list.filter((d) => typeof d === 'string');
+        }
+      }
+      return { difficulties, byStage, legacy };
+    })();
   }
+  return indexPromise;
 }
 
-export async function loadChart(stageId, laneCount = 6) {
-  const available = await listAvailableCharts();
-  if (!available.includes(stageId)) return null;
+// 스테이지에서 고를 수 있는 난이도 목록
+// → { difficulties: [{ id, label, available }], legacy: bool(난이도 없는 예전 채보), hasAny: bool }
+export async function listStageDifficulties(stageId) {
+  const index = await loadChartIndex();
+  const available = new Set(index.byStage[stageId] || []);
+  const difficulties = index.difficulties.map((d) => ({ ...d, available: available.has(d.id) }));
+  const legacy = index.legacy.has(stageId);
+  return { difficulties, legacy, hasAny: available.size > 0 || legacy };
+}
+
+// 난이도 id → 이름 (없으면 id 그대로)
+export async function difficultyLabel(id) {
+  if (!id) return null;
+  const index = await loadChartIndex();
+  return index.difficulties.find((d) => d.id === id)?.label || id;
+}
+
+// difficulty가 없으면 예전 위치(data/charts/{stageId}.json)를 읽는다.
+export async function loadChart(stageId, difficulty = null, laneCount = 6) {
+  const index = await loadChartIndex();
+  let path = null;
+  if (difficulty && (index.byStage[stageId] || []).includes(difficulty)) {
+    path = `data/charts/${stageId}/${difficulty}.json`;
+  } else if (!difficulty && index.legacy.has(stageId)) {
+    path = `data/charts/${stageId}.json`;
+  }
+  if (!path) return null;
   let json;
   try {
-    const res = await fetch(`data/charts/${stageId}.json`, { cache: 'no-cache' });
+    const res = await fetch(path, { cache: 'no-cache' });
     if (!res.ok) return null;
     json = await res.json();
   } catch {

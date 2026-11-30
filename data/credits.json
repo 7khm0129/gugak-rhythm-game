@@ -350,6 +350,24 @@
       "url": "https://academy.gugak.go.kr/dp/pds/HTML5-2-5-5/HTML5-2-5-5-2/HTML5-2-5-5-2-1/index.htm",
       "stageIds": [],
       "category": "instruments"
+    },
+    {
+      "site": "한국민족문화대백과사전",
+      "title": "「자진모리장단」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0048087",
+      "stageIds": [
+        "gyeonggi"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "한국국악교육학회 논문(earticle)",
+      "title": "「세종실록 악보에 나타나는 굿음악 덩덕궁이 장단 리듬」 (3소박 4박 3:3:2:1:3 리듬 구조)",
+      "url": "https://m.earticle.net/Article/A452452",
+      "stageIds": [
+        "gyeonggi"
+      ],
+      "category": "stage"
     }
   ],
   "ai": [
@@ -367,6 +385,12 @@
       "note": "악기 탭 연주 음원 8종(피리·대금·해금·아쟁·가야금·거문고·장구·소금). 원본의 앞 30초를 잘라 사용(장구는 원본 길이 그대로).",
       "source": "국립국악원 국악 디지털 음원",
       "license": "비상업적 이용 가능 (국립국악원 이용 조건)"
+    }
+  ],
+  "chartAnalysis": [
+    {
+      "stageId": "gyeonggi",
+      "note": "채보 타이밍과 장단 골격은 사용자가 제공한 경복궁타령 음원 파일을 분석해 만들었다. 음원 파일은 분석에만 쓰고 게임에 포함하지 않는다(게임은 유튜브 영상 재생)."
     }
   ]
 }

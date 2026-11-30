@@ -1,4 +1,29 @@
 {
-  "note": "채보가 있는 스테이지 id 목록. data/charts/{id}.json 을 넣으면 여기에 id를 추가한다.",
-  "charts": []
+  "note": "스테이지별 난이도 채보 목록. 파일 위치: data/charts/{stageId}/{difficulty}.json. 새 채보를 넣으면 여기에도 추가한다.",
+  "difficulties": [
+    {
+      "id": "easy",
+      "label": "쉬움"
+    },
+    {
+      "id": "normal",
+      "label": "보통"
+    },
+    {
+      "id": "hard",
+      "label": "어려움"
+    },
+    {
+      "id": "extreme",
+      "label": "익스트림"
+    }
+  ],
+  "charts": {
+    "gyeonggi": [
+      "easy",
+      "normal",
+      "hard",
+      "extreme"
+    ]
+  }
 }

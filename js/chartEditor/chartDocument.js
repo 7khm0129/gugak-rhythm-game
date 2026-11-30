@@ -17,6 +17,7 @@ export class ChartDocument {
     this.section = null;      // { startSec, endSec } (영상 시각)
     this.timing = [];         // [{ id, t, bpm, beatsPerMeasure }] BPM 구간 (timingMath.js)
     this.extras = {};         // 편집기가 모르는 항목 (그대로 보존)
+    this.difficulty = null;   // 파일의 difficulty 값 그대로 ("쉬움" 또는 "easy")
     this.beats = [];          // [{ id, t, dur? }]
     this.notes = [];          // [{ id, t, lane, type: 'tap'|'hold', dur? }]
     this.nextId = 1;
@@ -46,6 +47,7 @@ export class ChartDocument {
     this.offsetMs = parsed.offsetMs || 0;
     this.section = parsed.section ? { ...parsed.section } : null;
     this.extras = { ...(parsed.extras || {}) };
+    this.difficulty = parsed.difficulty || null;
     this.nextId = 1;
     this.timing = (parsed.timing || []).map((s) => ({ ...s, id: this.nextId++ }));
     this.beats = (parsed.beats || []).map((b) => ({ ...b, id: this.nextId++ }));

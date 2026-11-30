@@ -5,6 +5,7 @@
 
 import { h, PLACEHOLDER } from '../util/dom.js';
 import { STAGE_COLORS } from './stageColors.js';
+import { openDifficultySelect } from './difficultySelect.js';
 
 // info 표시 순서 (SPEC 2.3)
 const INFO_ORDER = ['regionSummary', 'tori', 'origin', 'mood', 'features'];
@@ -50,7 +51,7 @@ export function referenceLinks(references) {
   )));
 }
 
-export function mount(root, ctx, { stageId }) {
+export function mount(root, ctx, { stageId, openDifficulty = false }) {
   const stage = ctx.findStage(stageId);
   if (!stage) { ctx.go('map'); return null; }
 
@@ -61,8 +62,21 @@ export function mount(root, ctx, { stageId }) {
   const stageReferences = (ctx.creditsData.references || [])
     .filter((ref) => (ref.stageIds || []).includes(stage.id));
 
+  // [플레이] → 난이도 선택 → 플레이 (SPEC 2.2). 녹화 모드는 난이도 없이 바로 시작.
+  let difficultyDialog = null;
   function startPlay() {
-    ctx.go('play', { stageId: stage.id, mode: ctx.editorMode ? 'editor' : 'play' });
+    if (ctx.editorMode) {
+      ctx.go('play', { stageId: stage.id, mode: 'editor' });
+      return;
+    }
+    if (difficultyDialog) return;
+    difficultyDialog = openDifficultySelect(stage, {
+      onSelect: (difficulty) => ctx.go('play', { stageId: stage.id, mode: 'play', difficulty }),
+      onClose: () => {
+        difficultyDialog = null;
+        root.querySelector('.btn-play')?.focus();
+      },
+    });
   }
 
   const playArea = h('div', { class: 'play-area' },
@@ -105,5 +119,7 @@ export function mount(root, ctx, { stageId }) {
   );
 
   root.querySelector('.btn-play')?.focus();
-  return null;
+  // 결과 화면의 [난이도 바꾸기]로 왔으면 바로 난이도 선택 창을 연다
+  if (openDifficulty && canPlay) startPlay();
+  return () => difficultyDialog?.close();
 }

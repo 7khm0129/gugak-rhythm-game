@@ -13,6 +13,7 @@ import { listenLaneKeys, keepFocusOutOfIframe } from '../engine/input.js';
 import { computeLaneLayout, drawPlayFrame, BASE_SCROLL_PX_PER_SEC, LANE_COUNT } from '../engine/renderer.js';
 import { isLongPress } from '../engine/chartRecorder.js';
 import { describeYoutubeError } from '../engine/youtubePlayer.js';
+import { loadChartIndex, DEFAULT_DIFFICULTIES } from '../engine/chart.js';
 import { openSettingsPanel } from '../scenes/settingsPanel.js';
 import { parseChartFile, serializeChart, downloadJson } from './chartFile.js';
 import { ChartDocument, MIN_HOLD_SEC } from './chartDocument.js';
@@ -122,6 +123,37 @@ function askConfirm(text, okLabel, cancelLabel = '취소') {
   });
 }
 
+// ---------- 난이도 (SPEC 4.8) ----------
+// 파일의 difficulty는 id("easy")일 수도, 이름("쉬움")일 수도 있다. index.json의 목록으로 id를 찾는다.
+let difficulties = DEFAULT_DIFFICULTIES;
+
+function difficultyIdOf(value) {
+  if (!value) return null;
+  return difficulties.find((d) => d.id === value || d.label === value)?.id || null;
+}
+
+function fillDifficultySelect() {
+  setChildren($('difficulty-select'),
+    h('option', { value: '' }, '— 없음 —'),
+    difficulties.map((d) => h('option', { value: d.id }, `${d.label} (${d.id})`)));
+}
+
+// 선택 칸 → 문서: 파일에 이름(쉬움)으로 적혀 있었으면 이름으로, 아니면 id로 적는다 (원래 쓰던 방식 유지)
+function setDocDifficulty(id) {
+  const d = difficulties.find((x) => x.id === id);
+  const usedLabel = doc.difficulty == null || difficulties.some((x) => x.label === doc.difficulty);
+  doc.difficulty = d ? (usedLabel ? d.label : d.id) : null;
+}
+
+$('difficulty-select').addEventListener('change', (e) => {
+  if (!doc.isLoaded) { e.target.value = ''; return; }
+  setDocDifficulty(e.target.value);
+  e.target.blur();
+  refreshControls();
+  scheduleSave();
+  setMessage(e.target.value ? `난이도: ${difficulties.find((d) => d.id === e.target.value)?.label} → ${e.target.value}.json 으로 저장됩니다.` : '난이도 없음 → 스테이지 이름으로 저장됩니다.');
+});
+
 // ---------- 스테이지 ----------
 const playableStages = () => stagesData.stages.filter((s) => s.song?.youtube?.videoId);
 const findStage = (id) => stagesData.stages.find((s) => s.id === id) || null;
@@ -174,7 +206,15 @@ async function loadParsed(parsed, { cursorVideo = null, sourceName = '' } = {}) 
   await playback.load(stage.song.youtube.videoId, start);
   const kind = parsed.sourceFormat === 'recording' ? '녹화 파일' : '채보';
   ui.flagged = new Set();
-  setMessage(`${sourceName ? `${sourceName} · ` : ''}${kind}을 열었습니다: ${stage.label} ${stage.region}, 노트 ${doc.notes.length}개, 박 ${doc.beats.length}개`
+  // 난이도: 파일의 difficulty가 있으면 선택 칸에 표시 (목록에 없는 값이면 그대로 보여 줌)
+  const diffId = difficultyIdOf(doc.difficulty);
+  fillDifficultySelect();
+  if (doc.difficulty && !diffId) {
+    $('difficulty-select').append(h('option', { value: '', 'data-raw': '1' }, `${doc.difficulty} (목록에 없음)`));
+  }
+  $('difficulty-select').value = diffId || '';
+  const diffText = doc.difficulty ? `, 난이도 ${doc.difficulty}` : '';
+  setMessage(`${sourceName ? `${sourceName} · ` : ''}${kind}을 열었습니다: ${stage.label} ${stage.region}${diffText}, 노트 ${doc.notes.length}개, 박 ${doc.beats.length}개`
     + (doc.timing.length ? `, BPM 구간 ${doc.timing.length}개` : '. 타이밍(BPM)이 없습니다 — 타이밍을 먼저 정해 주세요 (오른쪽 "타이밍" 패널).'), !doc.timing.length);
   refreshControls();
   scheduleSave();
@@ -205,6 +245,12 @@ function scheduleSave() {
   scheduleAutosave(() => ({ chart: chartData(), cursorVideo: playback.now() }));
 }
 
+// 다운로드 파일 이름: 난이도가 있으면 {difficulty}.json (data/charts/{stageId}/ 에 넣는다), 없으면 {stageId}.json
+function downloadFileName() {
+  const id = difficultyIdOf(doc.difficulty);
+  return id ? `${id}.json` : `${doc.stageId}.json`;
+}
+
 // 격자 밖 노트 찾기: 가장 촘촘한 1/12 격자(1/1·1/2·1/3·1/4·1/6을 모두 포함)에서 1ms 넘게 떨어진 노트
 function findOffGridNotes() {
   if (!doc.timing.length) return [];
@@ -233,9 +279,10 @@ async function downloadChart() {
   }
   doc.version += 1;   // 저장할 때마다 1씩 증가 (SPEC 4.8)
   const data = chartData();
-  downloadJson(`${doc.stageId}.json`, data);
+  downloadJson(downloadFileName(), data);
   writeAutosave({ chart: data, cursorVideo: playback.now() });
-  setMessage(`${doc.stageId}.json (version ${doc.version}, 노트 ${data.notes.length}개, BPM 구간 ${data.timing?.length ?? 0}개)을 내려받았습니다.`);
+  const dest = difficultyIdOf(doc.difficulty) ? `data/charts/${doc.stageId}/` : 'data/charts/';
+  setMessage(`${downloadFileName()} (version ${doc.version}, 노트 ${data.notes.length}개, BPM 구간 ${data.timing?.length ?? 0}개)을 내려받았습니다. 게임에 넣을 자리: ${dest}`);
   refreshControls();
 }
 
@@ -262,7 +309,7 @@ function refreshControls() {
     : '열린 채보 없음';
   $('btn-undo').disabled = !doc.history.canUndo;
   $('btn-redo').disabled = !doc.history.canRedo;
-  $('file-info').textContent = doc.isLoaded ? `${doc.stageId}.json` : '';
+  $('file-info').textContent = doc.isLoaded ? `→ ${downloadFileName()}` : '';
   // 진행 막대
   const pct = (v) => (duration ? `${Math.min(100, Math.max(0, (v / duration) * 100))}%` : '0%');
   $('progress-fill').style.width = pct(video);
@@ -685,6 +732,8 @@ async function boot() {
     return;
   }
   fillStageSelect();
+  try { difficulties = (await loadChartIndex()).difficulties; } catch { /* 기본 목록 사용 */ }
+  fillDifficultySelect();
   refreshControls();
   requestAnimationFrame(frame);
 

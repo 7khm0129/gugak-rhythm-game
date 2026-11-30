@@ -11,7 +11,7 @@ import { MIN_BPM, MAX_BPM } from './timingMath.js';
 
 export const LANE_COUNT = 6;
 // 편집기가 직접 다루는 항목. 그 밖의 항목(예: 초안의 meta)은 extras로 보존했다가 저장할 때 다시 넣는다.
-const KNOWN_KEYS = new Set(['stageId', 'version', 'offsetMs', 'section', 'timing', 'beats', 'notes', 'playbackRate']);
+const KNOWN_KEYS = new Set(['stageId', 'version', 'offsetMs', 'section', 'timing', 'beats', 'notes', 'playbackRate', 'difficulty']);
 
 // timing 한 줄 검사: t ≥ 0, BPM 범위, 마디당 박 수 1~32
 export function normalizeTimingEntry(raw) {
@@ -65,6 +65,8 @@ export function parseChartFile(json) {
   return {
     sourceFormat: isRecording ? 'recording' : 'chart',
     stageId: typeof json.stageId === 'string' ? json.stageId : null,
+    // 난이도: 파일에 적힌 그대로 (id "easy" 또는 이름 "쉬움"). 편집기가 index.json으로 id를 찾는다.
+    difficulty: typeof json.difficulty === 'string' && json.difficulty ? json.difficulty : null,
     version: Number.isInteger(json.version) && json.version >= 0 ? json.version : 0,
     offsetMs: Number(json.offsetMs) || 0,
     section: normalizeSection(json.section),
@@ -76,7 +78,7 @@ export function parseChartFile(json) {
 }
 
 // 편집기 데이터 → SPEC 4.5 형식 (notes 시간순, 같은 시각의 tap 여러 개는 chord로 묶음)
-export function serializeChart({ stageId, version, offsetMs, section, timing, beats, notes, extras }) {
+export function serializeChart({ stageId, version, offsetMs, section, timing, beats, notes, extras, difficulty }) {
   const out = { stageId, version, offsetMs: offsetMs || 0 };
   if (timing?.length) {
     out.timing = [...timing].sort((a, b) => a.t - b.t).map((s) => ({
@@ -114,6 +116,7 @@ export function serializeChart({ stageId, version, offsetMs, section, timing, be
   out.notes = result;
   // 편집기가 모르는 항목은 그대로 돌려놓는다 (예: 초안의 meta)
   for (const [key, value] of Object.entries(extras || {})) if (!(key in out)) out[key] = value;
+  if (difficulty) out.difficulty = difficulty;
   return out;
 }
 

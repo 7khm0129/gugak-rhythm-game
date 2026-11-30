@@ -8,7 +8,7 @@ import { h, setChildren } from '../util/dom.js';
 import { loadYouTubeApi, createYoutubePlayer, describeYoutubeError, PLAYER_STATE } from '../engine/youtubePlayer.js';
 import { YoutubeClock } from '../engine/youtubeClock.js';
 import { listenLaneKeys, keepFocusOutOfIframe } from '../engine/input.js';
-import { loadChart } from '../engine/chart.js';
+import { loadChart, loadChartIndex } from '../engine/chart.js';
 import { Judge } from '../engine/judge.js';
 import { ChartRecorder, LONG_PRESS_SEC } from '../engine/chartRecorder.js';
 import { keyCodeLabel } from '../engine/keyBindings.js';
@@ -22,7 +22,7 @@ const START_TOLERANCE_SEC = 0.5;
 // 녹화 모드 재생 속도 선택지 (SPEC 4.7)
 const EDITOR_RATES = [1, 0.75, 0.5];
 
-export function mount(root, ctx, { stageId, mode = 'play' }) {
+export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) {
   const stage = ctx.findStage(stageId);
   const youtube = stage?.song?.youtube;
   if (!stage || !youtube?.videoId) {
@@ -51,7 +51,10 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   const overlayHost = h('div', { class: 'lane-overlay-host' });
   // 녹화 모드: Space를 길게 누르는 동안 "롱노트 기록 중" 표시
   const holdIndicator = h('div', { class: 'hold-indicator', hidden: true });
-  const lanePanel = h('section', { class: 'lane-panel' }, canvas, modeBadge, holdIndicator, statusBox, overlayHost);
+  // 플레이 화면 위쪽: 스테이지 이름과 난이도 (SPEC 2.2)
+  const difficultyChip = h('span', { class: 'difficulty-chip' }, '');
+  const playTitle = h('div', { class: 'play-title' }, `${stage.label} · ${stage.region}`);
+  const lanePanel = h('section', { class: 'lane-panel' }, canvas, playTitle, modeBadge, holdIndicator, statusBox, overlayHost);
 
   const playerHost = h('div', { class: 'yt-host' });
   // ----- 녹화 모드 패널 (SPEC 4.7): 재생 속도, 박 수, 마지막 박 간격, 다운로드 -----
@@ -90,7 +93,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
 
   const videoPanel = h('section', { class: 'video-panel' },
     h('header', { class: 'video-head' },
-      h('p', { class: 'info-stage' }, `${stage.label} · ${stage.region}`),
+      h('p', { class: 'info-stage' }, `${stage.label} · ${stage.region} `, difficultyChip),
       h('h2', {}, stage.song.title),
     ),
     h('div', { class: 'video-frame' }, playerHost),
@@ -116,6 +119,7 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   let chartOffsetMs = 0;
   let judge = null;
   let freeMode = false;
+  let difficultyName = null;   // 난이도 이름 (예: 보통)
   let pressCount = 0;
   let autoplayTimer = 0;
   const recorder = isEditor ? new ChartRecorder(stage.id, LANE_COUNT) : null;
@@ -324,6 +328,8 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
     try { player?.pauseVideo(); } catch { /* 무시 */ }
     const result = {
       stageId: stage.id,
+      difficulty: freeMode ? null : difficulty,
+      difficultyLabel: freeMode ? null : difficultyName,
       mode: isEditor ? 'editor' : (freeMode ? 'free' : 'chart'),
       stats: judge ? judge.getStats() : null,
       pressCount,
@@ -465,8 +471,18 @@ export function mount(root, ctx, { stageId, mode = 'play' }) {
   // ---------- 시작 ----------
   async function start() {
     setStatus('영상 준비 중…');
-    const chart = isEditor ? null : await loadChart(stage.id, LANE_COUNT);
+    const chart = isEditor ? null : await loadChart(stage.id, difficulty, LANE_COUNT);
     if (destroyed) return;
+    // 난이도 이름과 색 단계 (쉬움 0 → 익스트림 3)
+    if (chart && difficulty) {
+      const index = await loadChartIndex();
+      const step = index.difficulties.findIndex((d) => d.id === difficulty);
+      difficultyName = index.difficulties[step]?.label || difficulty;
+      difficultyChip.className = `difficulty-chip diff-${Math.max(0, step)}`;
+    }
+    const titleText = isEditor ? '녹화 모드' : (chart ? (difficultyName || '채보') : '자유 연주');
+    difficultyChip.textContent = titleText;
+    playTitle.replaceChildren(`${stage.label} · ${stage.region} `, h('span', { class: difficultyChip.className }, titleText));
     if (chart && chart.notes.length) {
       chartNotes = chart.notes;
       chartOffsetMs = chart.offsetMs;
