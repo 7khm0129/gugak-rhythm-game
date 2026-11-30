@@ -24,6 +24,24 @@
       "normal",
       "hard",
       "extreme"
+    ],
+    "chungcheong": [
+      "easy",
+      "normal",
+      "hard",
+      "extreme"
+    ],
+    "gangwon_gyeongsang": [
+      "easy",
+      "normal",
+      "hard",
+      "extreme"
+    ],
+    "jeolla": [
+      "easy",
+      "normal",
+      "hard",
+      "extreme"
     ]
   }
 }

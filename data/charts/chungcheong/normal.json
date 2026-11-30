@@ -1,0 +1,571 @@
+{
+ "stageId": "chungcheong",
+ "version": 1,
+ "offsetMs": 0,
+ "difficulty": "보통",
+ "timing": [
+  {
+   "t": 4.369,
+   "bpm": 55.39,
+   "beatsPerMeasure": 4
+  },
+  {
+   "t": 21.623,
+   "bpm": 54.83,
+   "beatsPerMeasure": 4
+  },
+  {
+   "t": 39.053,
+   "bpm": 55.58,
+   "beatsPerMeasure": 4
+  }
+ ],
+ "section": {
+  "startSec": 2.37,
+  "endSec": 58.33
+ },
+ "beats": [],
+ "notes": [
+  {
+   "t": 4.369,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 4.73,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 5.091,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 5.452,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 5.813,
+   "lane": 0,
+   "type": "tap"
+  },
+  {
+   "t": 6.174,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 6.535,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 7.258,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 7.619,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 7.98,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 8.702,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 9.424,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 9.785,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 10.868,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 11.952,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 12.313,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 13.035,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 13.396,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 13.757,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 14.118,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 15.201,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 15.923,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 16.285,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 16.646,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 17.368,
+   "lane": 0,
+   "type": "hold",
+   "dur": 3.25
+  },
+  {
+   "t": 17.368,
+   "lane": 5,
+   "type": "tap"
+  },
+  {
+   "t": 18.09,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 18.451,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 19.173,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 19.534,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 20.617,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 20.978,
+   "lane": 4,
+   "type": "hold",
+   "dur": 2.468
+  },
+  {
+   "t": 21.988,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 22.353,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 22.717,
+   "lane": 0,
+   "type": "tap"
+  },
+  {
+   "t": 23.447,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 23.812,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 24.176,
+   "lane": 1,
+   "type": "hold",
+   "dur": 2.918
+  },
+  {
+   "t": 24.906,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 25.271,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 26.0,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 26.365,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 26.73,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 27.094,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 27.459,
+   "lane": 0,
+   "type": "tap"
+  },
+  {
+   "t": 27.824,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 28.189,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 29.283,
+   "lane": 2,
+   "type": "hold",
+   "dur": 1.824
+  },
+  {
+   "t": 29.283,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 29.648,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 30.377,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 31.107,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 31.472,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 31.836,
+   "lane": 0,
+   "type": "tap"
+  },
+  {
+   "t": 32.566,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 33.66,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 34.025,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 34.754,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 35.484,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 35.849,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 36.578,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 36.943,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 38.037,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 38.402,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 39.053,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 39.773,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 40.133,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 41.212,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 41.572,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 41.932,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 42.292,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 42.651,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 43.371,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 44.091,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 44.451,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 44.81,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 45.53,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 46.61,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 46.97,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 47.329,
+   "lane": 5,
+   "type": "tap"
+  },
+  {
+   "t": 47.689,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 48.409,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 48.769,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 49.129,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 49.848,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 50.208,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 50.928,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 51.288,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 51.647,
+   "lane": 5,
+   "type": "tap"
+  },
+  {
+   "t": 52.007,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 52.367,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 52.727,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 53.087,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 53.447,
+   "lane": 3,
+   "type": "hold",
+   "dur": 1.439
+  },
+  {
+   "t": 53.807,
+   "lane": 1,
+   "type": "tap"
+  },
+  {
+   "t": 54.166,
+   "lane": 2,
+   "type": "tap"
+  },
+  {
+   "t": 55.246,
+   "lane": 3,
+   "type": "tap"
+  },
+  {
+   "t": 55.606,
+   "lane": 4,
+   "type": "tap"
+  },
+  {
+   "t": 56.325,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  }
+ ],
+ "meta": {
+  "kind": "prototype-grid",
+  "sources": [
+   "천안삼거리 음원 파일(분석용)"
+  ],
+  "jangdan": "굿거리(12소박, 골격 [1, 3, 4, 7, 10]번째 소박)",
+  "rule": "장단 골격 노트(매 장단 같은 레인 모양) + 롱노트(긴 소리) + 경복궁타령 같은 난이도의 초당 노트 수에 맞춰 음원 기반 노트 추가, 손 배치 최적화"
+ }
+}

@@ -1,0 +1,729 @@
+{
+ "stageId": "jeolla",
+ "version": 1,
+ "offsetMs": 0,
+ "difficulty": "쉬움",
+ "timing": [
+  {
+   "t": 0.304,
+   "bpm": 96.57,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 7.725,
+   "bpm": 96.8,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 15.182,
+   "bpm": 97.55,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 22.55,
+   "bpm": 94.91,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 30.126,
+   "bpm": 97.53,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 37.494,
+   "bpm": 97.96,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 44.843,
+   "bpm": 98.67,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 52.184,
+   "bpm": 97.15,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 59.604,
+   "bpm": 98.02,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 66.935,
+   "bpm": 97.92,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 74.34,
+   "bpm": 98.84,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 81.636,
+   "bpm": 97.09,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 89.065,
+   "bpm": 100.13,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 96.234,
+   "bpm": 97.26,
+   "beatsPerMeasure": 3
+  },
+  {
+   "t": 103.518,
+   "bpm": 96.74,
+   "beatsPerMeasure": 3
+  }
+ ],
+ "section": {
+  "startSec": 0,
+  "endSec": 110.79
+ },
+ "beats": [],
+ "notes": [
+  {
+   "t": 0.304,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 2.168,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 4.032,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 5.896,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 7.725,
+   "lane": 0,
+   "type": "hold",
+   "dur": 1.033
+  },
+  {
+   "t": 7.725,
+   "lane": 5,
+   "type": "tap"
+  },
+  {
+   "t": 9.585,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 11.444,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 12.27,
+   "lane": 1,
+   "type": "hold",
+   "dur": 0.826
+  },
+  {
+   "t": 13.304,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 13.923,
+   "lane": 1,
+   "type": "hold",
+   "dur": 1.033
+  },
+  {
+   "t": 15.163,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 15.182,
+   "lane": [
+    2,
+    3
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 17.027,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 18.257,
+   "lane": 3,
+   "type": "hold",
+   "dur": 1.64
+  },
+  {
+   "t": 18.872,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 20.718,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 21.743,
+   "lane": 3,
+   "type": "hold",
+   "dur": 0.615
+  },
+  {
+   "t": 22.55,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 23.182,
+   "lane": 3,
+   "type": "hold",
+   "dur": 1.054
+  },
+  {
+   "t": 24.447,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 25.079,
+   "lane": 3,
+   "type": "hold",
+   "dur": 1.054
+  },
+  {
+   "t": 26.343,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 28.24,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 30.126,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 31.972,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 33.817,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 35.663,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 37.494,
+   "lane": 0,
+   "type": "hold",
+   "dur": 1.021
+  },
+  {
+   "t": 37.494,
+   "lane": 5,
+   "type": "tap"
+  },
+  {
+   "t": 39.331,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 41.169,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 43.006,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 44.843,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 46.667,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 48.492,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 49.708,
+   "lane": 1,
+   "type": "hold",
+   "dur": 1.013
+  },
+  {
+   "t": 50.316,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 50.924,
+   "lane": 3,
+   "type": "hold",
+   "dur": 1.013
+  },
+  {
+   "t": 52.14,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 52.184,
+   "lane": [
+    1,
+    4
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 54.037,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 55.89,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 57.742,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 59.595,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 59.604,
+   "lane": [
+    1,
+    4
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 60.216,
+   "lane": 3,
+   "type": "hold",
+   "dur": 0.612
+  },
+  {
+   "t": 61.44,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 63.277,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 65.113,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 66.935,
+   "lane": 0,
+   "type": "hold",
+   "dur": 1.43
+  },
+  {
+   "t": 66.935,
+   "lane": 5,
+   "type": "tap"
+  },
+  {
+   "t": 68.773,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 70.611,
+   "lane": 0,
+   "type": "hold",
+   "dur": 0.613
+  },
+  {
+   "t": 70.611,
+   "lane": 5,
+   "type": "tap"
+  },
+  {
+   "t": 71.428,
+   "lane": 3,
+   "type": "hold",
+   "dur": 2.042
+  },
+  {
+   "t": 72.45,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 74.288,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 74.34,
+   "lane": [
+    1,
+    4
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 76.161,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 77.982,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 79.803,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 81.625,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 81.636,
+   "lane": [
+    1,
+    4
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 83.49,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 85.344,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 89.052,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 89.065,
+   "lane": [
+    1,
+    4
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 89.664,
+   "lane": 3,
+   "type": "hold",
+   "dur": 0.599
+  },
+  {
+   "t": 90.863,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 91.462,
+   "lane": 3,
+   "type": "hold",
+   "dur": 0.999
+  },
+  {
+   "t": 92.66,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 94.458,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 95.057,
+   "lane": 1,
+   "type": "hold",
+   "dur": 0.999
+  },
+  {
+   "t": 96.234,
+   "lane": 0,
+   "type": "hold",
+   "dur": 1.028
+  },
+  {
+   "t": 96.234,
+   "lane": 5,
+   "type": "tap"
+  },
+  {
+   "t": 98.085,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 98.496,
+   "lane": 3,
+   "type": "hold",
+   "dur": 2.468
+  },
+  {
+   "t": 99.935,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 101.58,
+   "lane": 3,
+   "type": "hold",
+   "dur": 1.645
+  },
+  {
+   "t": 101.786,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 103.431,
+   "lane": 1,
+   "type": "hold",
+   "dur": 1.12
+  },
+  {
+   "t": 103.518,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 105.379,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 107.239,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  },
+  {
+   "t": 109.1,
+   "lane": [
+    0,
+    5
+   ],
+   "type": "chord"
+  }
+ ],
+ "meta": {
+  "kind": "prototype-grid",
+  "sources": [
+   "진도아리랑 음원 파일(분석용)"
+  ],
+  "jangdan": "세마치(9소박, 골격 [1, 4]번째 소박)",
+  "rule": "장단 골격 노트(매 장단 같은 레인 모양) + 롱노트(긴 소리) + 경복궁타령 같은 난이도의 초당 노트 수에 맞춰 음원 기반 노트 추가, 손 배치 최적화"
+ }
+}

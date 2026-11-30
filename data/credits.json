@@ -356,7 +356,8 @@
       "title": "「자진모리장단」",
       "url": "https://encykorea.aks.ac.kr/Article/E0048087",
       "stageIds": [
-        "gyeonggi"
+        "gyeonggi",
+        "gangwon_gyeongsang"
       ],
       "category": "stage"
     },
@@ -366,6 +367,61 @@
       "url": "https://m.earticle.net/Article/A452452",
       "stageIds": [
         "gyeonggi"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "한국민족문화대백과사전",
+      "title": "「굿거리」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0006766",
+      "stageIds": [
+        "chungcheong",
+        "gangwon_gyeongsang"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "한국민족문화대백과사전",
+      "title": "「세마치장단」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0029792",
+      "stageIds": [
+        "jeolla"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "Sejong Cultural Society",
+      "title": "「Jindo Arirang (진도 아리랑)」 (세마치, 9/8)",
+      "url": "https://sejongculturalsociety.org/composition/current/music/jindo.php",
+      "stageIds": [
+        "jeolla"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "한국민족문화대백과사전",
+      "title": "「쾌지나칭칭」",
+      "url": "https://encykorea.aks.ac.kr/Article/E0058666",
+      "stageIds": [
+        "gangwon_gyeongsang"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "국악교육연구(earticle)",
+      "title": "「국악 제재곡 중 동일 악곡에 두 가지 장단 사용에 관한 연구」 (쾌지나 칭칭나네: 자진모리)",
+      "url": "https://www.earticle.net/Article/A312037",
+      "stageIds": [
+        "gangwon_gyeongsang"
+      ],
+      "category": "stage"
+    },
+    {
+      "site": "KoreaScholar",
+      "title": "「Children’s Perception of Jangdan Tempo Change in Gin-Jajin Form」 (쾌지나 칭칭나네: 긴·자진 형식)",
+      "url": "https://db.koreascholar.com/Article/Detail/367281",
+      "stageIds": [
+        "gangwon_gyeongsang"
       ],
       "category": "stage"
     }
@@ -391,6 +447,18 @@
     {
       "stageId": "gyeonggi",
       "note": "채보 타이밍과 장단 골격은 사용자가 제공한 경복궁타령 음원 파일을 분석해 만들었다. 음원 파일은 분석에만 쓰고 게임에 포함하지 않는다(게임은 유튜브 영상 재생)."
+    },
+    {
+      "stageId": "chungcheong",
+      "note": "채보 타이밍과 장단 골격은 사용자가 제공한 천안삼거리 음원 파일을 분석해 만들었다. 음원 파일은 분석에만 쓰고 게임에 포함하지 않는다(게임은 유튜브 영상 재생)."
+    },
+    {
+      "stageId": "gangwon_gyeongsang",
+      "note": "채보 타이밍과 장단 골격은 사용자가 제공한 쾌지나 칭칭나네 음원 파일을 분석해 만들었다. 음원 파일은 분석에만 쓰고 게임에 포함하지 않는다(게임은 유튜브 영상 재생)."
+    },
+    {
+      "stageId": "jeolla",
+      "note": "채보 타이밍과 장단 골격은 사용자가 제공한 진도아리랑 음원 파일을 분석해 만들었다. 음원 파일은 분석에만 쓰고 게임에 포함하지 않는다(게임은 유튜브 영상 재생)."
     }
   ]
 }
