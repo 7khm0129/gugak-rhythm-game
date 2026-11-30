@@ -1,6 +1,6 @@
 {
  "stageId": "gangwon_gyeongsang",
- "version": 2,
+ "version": 3,
  "offsetMs": 0,
  "difficulty": "익스트림",
  "timing": [
@@ -57,7 +57,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 5.652,
@@ -80,7 +81,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 6.471,
@@ -93,7 +95,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 6.881,
@@ -106,7 +109,8 @@
   {
    "t": 7.086,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 7.291,
@@ -129,7 +133,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 8.11,
@@ -155,7 +160,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 8.93,
@@ -168,7 +174,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 9.34,
@@ -178,7 +185,8 @@
   {
    "t": 9.545,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 9.749,
@@ -201,7 +209,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 10.569,
@@ -230,7 +239,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 11.388,
@@ -243,7 +253,8 @@
   {
    "t": 11.593,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 11.798,
@@ -253,7 +264,8 @@
   {
    "t": 12.003,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 12.208,
@@ -279,7 +291,8 @@
   {
    "t": 12.823,
    "lane": 2,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 13.027,
@@ -299,7 +312,8 @@
   {
    "t": 13.642,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 13.847,
@@ -312,7 +326,8 @@
     2,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 14.257,
@@ -325,7 +340,8 @@
   {
    "t": 14.462,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 14.666,
@@ -348,7 +364,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 15.486,
@@ -374,7 +391,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 16.305,
@@ -387,7 +405,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 16.715,
@@ -397,7 +416,8 @@
   {
    "t": 16.92,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 17.125,
@@ -423,7 +443,8 @@
   {
    "t": 17.74,
    "lane": 2,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 17.944,
@@ -446,7 +467,8 @@
     2,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 18.764,
@@ -459,7 +481,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 19.174,
@@ -469,7 +492,8 @@
   {
    "t": 19.379,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 19.583,
@@ -495,7 +519,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 20.403,
@@ -518,7 +543,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 21.222,
@@ -531,7 +557,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 21.632,
@@ -544,7 +571,8 @@
   {
    "t": 21.837,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 22.042,
@@ -567,7 +595,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 22.861,
@@ -590,7 +619,8 @@
     2,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 23.681,
@@ -606,7 +636,8 @@
   {
    "t": 23.886,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 24.091,
@@ -616,7 +647,8 @@
   {
    "t": 24.296,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 24.5,
@@ -639,7 +671,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 25.267,
@@ -659,7 +692,8 @@
   {
    "t": 25.876,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 26.079,
@@ -672,7 +706,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 26.485,
@@ -697,7 +732,8 @@
   {
    "t": 27.5,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 27.703,
@@ -712,7 +748,8 @@
   {
    "t": 28.312,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 28.515,
@@ -722,7 +759,8 @@
   {
    "t": 28.718,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 28.921,
@@ -732,7 +770,8 @@
   {
    "t": 29.124,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 29.327,
@@ -755,7 +794,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 30.139,
@@ -784,7 +824,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 30.951,
@@ -797,7 +838,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 31.357,
@@ -807,7 +849,8 @@
   {
    "t": 31.56,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 31.763,
@@ -833,7 +876,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 32.575,
@@ -853,7 +897,8 @@
   {
    "t": 33.184,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 33.387,
@@ -863,7 +908,8 @@
   {
    "t": 33.59,
    "lane": 2,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 33.793,
@@ -873,7 +919,8 @@
   {
    "t": 33.996,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 34.199,
@@ -896,7 +943,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 35.011,
@@ -925,7 +973,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 35.823,
@@ -941,7 +990,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 36.229,
@@ -951,7 +1001,8 @@
   {
    "t": 36.432,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 36.635,
@@ -974,7 +1025,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 37.447,
@@ -997,7 +1049,8 @@
   {
    "t": 38.056,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 38.259,
@@ -1010,7 +1063,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 38.665,
@@ -1020,7 +1074,8 @@
   {
    "t": 38.868,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 39.071,
@@ -1043,7 +1098,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 39.883,
@@ -1066,7 +1122,8 @@
   {
    "t": 40.492,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 40.695,
@@ -1079,7 +1136,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 41.101,
@@ -1089,7 +1147,8 @@
   {
    "t": 41.304,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 41.507,
@@ -1112,7 +1171,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 42.319,
@@ -1135,7 +1195,8 @@
   {
    "t": 42.928,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 43.131,
@@ -1148,7 +1209,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 43.537,
@@ -1158,7 +1220,8 @@
   {
    "t": 43.74,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 43.943,
@@ -1181,7 +1244,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 44.59,
@@ -1189,7 +1253,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 44.79,
@@ -1218,7 +1283,8 @@
   {
    "t": 45.391,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 45.592,
@@ -1231,7 +1297,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 45.993,
@@ -1241,7 +1308,8 @@
   {
    "t": 46.193,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 46.393,
@@ -1267,7 +1335,8 @@
   {
    "t": 46.994,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 47.195,
@@ -1290,7 +1359,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 47.996,
@@ -1303,7 +1373,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 48.397,
@@ -1313,7 +1384,8 @@
   {
    "t": 48.597,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 48.798,
@@ -1336,7 +1408,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 49.599,
@@ -1359,7 +1432,8 @@
   {
    "t": 50.2,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 50.4,
@@ -1375,7 +1449,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 50.801,
@@ -1385,7 +1460,8 @@
   {
    "t": 51.002,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 51.202,
@@ -1408,7 +1484,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 52.003,
@@ -1434,7 +1511,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 52.805,
@@ -1450,7 +1528,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 53.206,
@@ -1460,7 +1539,8 @@
   {
    "t": 53.406,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 53.606,
@@ -1483,7 +1563,8 @@
     0,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 54.408,
@@ -1506,7 +1587,8 @@
   {
    "t": 55.009,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 55.209,
@@ -1519,7 +1601,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 55.61,
@@ -1529,7 +1612,8 @@
   {
    "t": 55.81,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 56.011,
@@ -1552,7 +1636,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 56.812,
@@ -1572,7 +1657,8 @@
   {
    "t": 57.413,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 57.613,
@@ -1588,7 +1674,8 @@
   {
    "t": 57.814,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 58.014,
@@ -1598,7 +1685,8 @@
   {
    "t": 58.215,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 58.415,
@@ -1621,7 +1709,8 @@
     0,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 59.216,
@@ -1641,7 +1730,8 @@
   {
    "t": 59.817,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 60.018,
@@ -1657,7 +1747,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 60.418,
@@ -1667,7 +1758,8 @@
   {
    "t": 60.619,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 60.819,
@@ -1690,7 +1782,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 61.621,
@@ -1710,7 +1803,8 @@
   {
    "t": 62.222,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 62.422,
@@ -1723,7 +1817,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 62.823,
@@ -1733,7 +1828,8 @@
   {
    "t": 63.023,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 63.224,
@@ -1756,7 +1852,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 63.839,
@@ -1764,7 +1861,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 64.039,
@@ -1787,7 +1885,8 @@
   {
    "t": 64.64,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 64.841,
@@ -1800,7 +1899,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 65.241,
@@ -1813,7 +1913,8 @@
   {
    "t": 65.442,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 65.642,
@@ -1839,7 +1940,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 66.443,
@@ -1868,7 +1970,8 @@
   {
    "t": 67.044,
    "lane": 2,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 67.244,
@@ -1884,7 +1987,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 67.645,
@@ -1897,7 +2001,8 @@
   {
    "t": 67.845,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 68.046,
@@ -1920,7 +2025,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 68.847,
@@ -1946,7 +2052,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 69.648,
@@ -1962,7 +2069,8 @@
   {
    "t": 69.849,
    "lane": 2,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 70.049,
@@ -1972,7 +2080,8 @@
   {
    "t": 70.249,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 70.45,
@@ -1995,7 +2104,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 71.251,
@@ -2018,7 +2128,8 @@
   {
    "t": 71.852,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 72.052,
@@ -2031,7 +2142,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 72.453,
@@ -2041,7 +2153,8 @@
   {
    "t": 72.653,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 72.853,
@@ -2064,7 +2177,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 73.655,
@@ -2090,7 +2204,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 74.456,
@@ -2103,7 +2218,8 @@
   {
    "t": 74.656,
    "lane": 2,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 74.857,
@@ -2113,7 +2229,8 @@
   {
    "t": 75.057,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 75.257,
@@ -2139,7 +2256,8 @@
   {
    "t": 75.858,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 76.059,
@@ -2159,7 +2277,8 @@
   {
    "t": 76.66,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "gideok"
   },
   {
    "t": 76.86,
@@ -2172,7 +2291,8 @@
     1,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 77.26,
@@ -2182,7 +2302,8 @@
   {
    "t": 77.461,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 77.661,
@@ -2205,7 +2326,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 78.462,
@@ -2234,7 +2356,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "gideok"
   },
   {
    "t": 79.264,
@@ -2247,7 +2370,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 79.664,
@@ -2257,7 +2381,8 @@
   {
    "t": 79.865,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deoreoreo"
   },
   {
    "t": 80.065,
@@ -2283,7 +2408,8 @@
   {
    "t": 80.666,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 80.866,
@@ -2299,7 +2425,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 81.28,
@@ -2309,12 +2436,14 @@
   {
    "t": 81.478,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 81.677,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 81.876,
@@ -2325,7 +2454,8 @@
   {
    "t": 81.876,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 82.075,
@@ -2338,7 +2468,8 @@
   {
    "t": 82.273,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 82.472,
@@ -2348,7 +2479,8 @@
   {
    "t": 82.671,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 82.87,
@@ -2356,7 +2488,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 83.068,
@@ -2377,7 +2510,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 83.665,
@@ -2390,17 +2524,20 @@
     0,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deok"
   },
   {
    "t": 84.062,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 84.261,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 84.46,
@@ -2410,7 +2547,8 @@
   {
    "t": 84.658,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 84.857,
@@ -2426,17 +2564,20 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deok"
   },
   {
    "t": 85.255,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 85.453,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 85.652,
@@ -2455,7 +2596,8 @@
     2,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 86.05,
@@ -2473,7 +2615,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 86.646,
@@ -2494,7 +2637,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 87.242,
@@ -2504,7 +2648,8 @@
   {
    "t": 87.441,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 87.64,
@@ -2512,7 +2657,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 87.838,
@@ -2533,7 +2679,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 88.435,
@@ -2551,7 +2698,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 89.031,
@@ -2575,7 +2723,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 89.627,
@@ -2585,7 +2734,8 @@
   {
    "t": 89.826,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 90.025,
@@ -2593,7 +2743,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 90.223,
@@ -2611,7 +2762,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 90.643,
@@ -2619,7 +2771,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 90.839,
@@ -2640,7 +2793,8 @@
     2,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 91.427,
@@ -2664,7 +2818,8 @@
   {
    "t": 91.819,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 92.016,
@@ -2674,7 +2829,8 @@
   {
    "t": 92.212,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 92.408,
@@ -2682,7 +2838,8 @@
     0,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 92.604,
@@ -2706,7 +2863,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 93.192,
@@ -2727,7 +2885,8 @@
     2,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 93.78,
@@ -2745,7 +2904,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 94.368,
@@ -2755,7 +2915,8 @@
   {
    "t": 94.565,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 94.761,
@@ -2763,7 +2924,8 @@
     0,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 94.957,
@@ -2784,7 +2946,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 95.545,
@@ -2808,7 +2971,8 @@
   {
    "t": 95.937,
    "lane": 2,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 96.133,
@@ -2826,7 +2990,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 96.721,
@@ -2839,7 +3004,8 @@
     0,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deok"
   },
   {
    "t": 97.114,
@@ -2847,7 +3013,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 97.31,
@@ -2868,7 +3035,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 97.898,
@@ -2886,7 +3054,8 @@
     2,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 98.486,
@@ -2910,7 +3079,8 @@
   {
    "t": 98.878,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 99.074,
@@ -2920,12 +3090,14 @@
   {
    "t": 99.27,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 99.467,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 99.663,
@@ -2943,7 +3115,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 100.239,
@@ -2967,7 +3140,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 100.835,
@@ -2991,7 +3165,8 @@
   {
    "t": 101.232,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 101.43,
@@ -3004,7 +3179,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deok"
   },
   {
    "t": 101.827,
@@ -3012,7 +3188,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 102.026,
@@ -3030,7 +3207,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 102.621,
@@ -3040,7 +3218,8 @@
   {
    "t": 102.819,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 103.018,
@@ -3048,12 +3227,14 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 103.216,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 103.415,
@@ -3069,7 +3250,8 @@
     0,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 103.812,
@@ -3082,7 +3264,8 @@
   {
    "t": 104.01,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 104.208,
@@ -3090,7 +3273,8 @@
     2,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 104.407,
@@ -3098,7 +3282,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deok"
   },
   {
    "t": 104.605,
@@ -3111,7 +3296,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 105.002,
@@ -3126,7 +3312,8 @@
   {
    "t": 105.399,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 105.598,
@@ -3147,7 +3334,8 @@
   {
    "t": 105.995,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 106.193,
@@ -3157,7 +3345,8 @@
   {
    "t": 106.391,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 106.59,
@@ -3165,7 +3354,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 106.788,
@@ -3186,7 +3376,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 107.384,
@@ -3204,7 +3395,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 107.979,
@@ -3228,7 +3420,8 @@
   {
    "t": 108.376,
    "lane": 0,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 108.574,
@@ -3241,7 +3434,8 @@
   {
    "t": 108.773,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 108.971,
@@ -3249,7 +3443,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 109.17,
@@ -3270,7 +3465,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 109.742,
@@ -3288,7 +3484,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 110.329,
@@ -3309,7 +3506,8 @@
     0,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 110.915,
@@ -3319,12 +3517,14 @@
   {
    "t": 111.11,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 111.306,
    "lane": 2,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 111.501,
@@ -3345,7 +3545,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 112.088,
@@ -3358,7 +3559,8 @@
   {
    "t": 112.283,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 112.478,
@@ -3366,7 +3568,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 112.674,
@@ -3374,7 +3577,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deok"
   },
   {
    "t": 112.869,
@@ -3387,7 +3591,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 113.26,
@@ -3400,7 +3605,8 @@
     1,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deok"
   },
   {
    "t": 113.651,
@@ -3408,7 +3614,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 113.846,
@@ -3416,7 +3623,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deok"
   },
   {
    "t": 114.042,
@@ -3432,7 +3640,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 114.433,
@@ -3453,7 +3662,8 @@
     0,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 115.019,
@@ -3471,7 +3681,8 @@
     1,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 115.605,
@@ -3484,7 +3695,8 @@
   {
    "t": 115.801,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 115.996,
@@ -3492,7 +3704,8 @@
     2,
     3
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 116.192,
@@ -3510,7 +3723,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 116.778,
@@ -3531,7 +3745,8 @@
     0,
     4
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   },
   {
    "t": 117.364,
@@ -3552,7 +3767,8 @@
   {
    "t": 117.755,
    "lane": 1,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 117.95,
@@ -3562,12 +3778,14 @@
   {
    "t": 118.146,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 118.341,
    "lane": 2,
-   "type": "tap"
+   "type": "tap",
+   "sound": "kung"
   },
   {
    "t": 118.537,
@@ -3585,7 +3803,8 @@
     0,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "deong"
   },
   {
    "t": 119.123,
@@ -3598,7 +3817,8 @@
   {
    "t": 119.318,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deok"
   },
   {
    "t": 119.514,
@@ -3606,7 +3826,8 @@
     1,
     5
    ],
-   "type": "chord"
+   "type": "chord",
+   "sound": "kung"
   }
  ],
  "meta": {
@@ -3617,6 +3838,7 @@
   ],
   "jangdan": "굿거리(0~80.5초) → 자진모리(80.5초~, 소리가 커지는 구간은 8타형)",
   "lanes": "덩=양손(A+'), 쿵=왼손(A S D), 덕·기덕·더러러러=오른손(L ; '), 더러러러는 오른손 두 레인 번갈아 연타",
-  "rule": "장단 전체 + 모든 음역을 반소박 단위까지 세밀하게 분석"
+  "rule": "장단 전체 + 모든 음역을 반소박 단위까지 세밀하게 분석",
+  "sound": "장단 노트에만 키음(sound: deong·kung·deok·gideok·deoreoreo), 같은 시각 노트 하나에만 붙음"
  }
 }
