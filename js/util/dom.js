@@ -43,7 +43,3 @@ function appendChildren(el, children) {
 
 // 비어 있는 콘텐츠 자리 표시 (CLAUDE.md: 국악 정보가 없으면 [내용 준비 중])
 export const PLACEHOLDER = '[내용 준비 중]';
-
-export function textOrPlaceholder(value) {
-  return value == null || value === '' ? PLACEHOLDER : value;
-}

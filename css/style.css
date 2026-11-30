@@ -8,8 +8,6 @@
   --muted: #b3a796;
   --accent: #d9a441;
   --accent-ink: #1a1408;
-  --record: #4f82b8;
-  --legend: #8a7bc0;
   --soon: #6d655d;
   --danger: #e0707a;
   color-scheme: dark;
@@ -45,8 +43,6 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .4em; }
   border-radius: 999px; vertical-align: middle; white-space: nowrap;
 }
 .badge-soon { background: var(--soon); color: var(--ink); }
-.badge-record { background: var(--record); color: #fff; }
-.badge-legend { background: var(--legend); color: #fff; }
 
 /* ---------- 지도 화면 ---------- */
 .map-header {
@@ -139,6 +135,8 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .4em; }
 }
 .info-regionSummary p { font-size: 1.12rem; }
 .info-items { margin: 0; padding-left: 1.3em; display: grid; gap: .7em; }
+/* 장단·구음: 좁은 화면에서 낱말 중간(예: "12소|박", "더러|러러")이 잘리지 않게 */
+.info-jangdan .info-items li { word-break: keep-all; overflow-wrap: anywhere; }
 .info-block.is-empty { color: var(--muted); text-align: center; padding: 40px 0; }
 .info-recording, .info-references { border-top: 1px solid var(--line); padding-top: 24px; font-size: .98rem; }
 .reference-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }

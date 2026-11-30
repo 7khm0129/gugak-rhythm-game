@@ -519,7 +519,7 @@ export function mount(root, ctx, { stageId, mode = 'play', difficulty = null }) 
   start();
 
   // 시험·디버그용 (?debug=1 없이도 콘솔에서 상태 확인 가능)
-  window.__gugakPlay = { get phase() { return phase; }, get clock() { return clock; }, get player() { return player; } };
+  window.__gugakPlay = { get phase() { return phase; }, get clock() { return clock; }, get player() { return player; }, get judge() { return judge; } };
 
   // ---------- 정리 ----------
   return () => {

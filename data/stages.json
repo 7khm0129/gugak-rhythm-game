@@ -1,14 +1,6 @@
 {
   "version": "0.6",
   "note": "채팅에서 정리한 콘텐츠 파일. 국악 문구는 이 파일 기준으로만 표시한다. verify, notes 필드는 화면에 표시하지 않는다. 참고 자료는 credits.json의 references(stageIds).",
-  "keys": [
-    "S",
-    "D",
-    "F",
-    "J",
-    "K",
-    "L"
-  ],
   "provinces": {
     "seoul": "서울",
     "gyeonggi": "경기",
