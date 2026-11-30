@@ -1,14 +1,8 @@
 // 크레딧 화면 (SPEC 5장): credits.json 내용을 그대로 표시한다.
-// 참고 자료는 category별(지역 민요 / 악기)로, 그 안에서 사이트별로 묶는다.
+// 참고 자료 목록은 출처 화면(sources.js)으로 옮기고, 여기서는 안내 한 줄만 둔다.
 
 import { h } from '../util/dom.js';
 import { recordingDetails } from './stageInfo.js';
-
-// references의 category 값 → 화면 제목
-const REFERENCE_CATEGORIES = [
-  { key: 'stage', title: '지역 민요' },
-  { key: 'instruments', title: '악기' },
-];
 
 function genericList(items) {
   if (!items || items.length === 0) return h('p', { class: 'muted' }, '아직 없음');
@@ -23,22 +17,8 @@ function genericList(items) {
   }));
 }
 
-// 사이트별로 묶은 참고 자료 링크
-function referencesBySite(references) {
-  if (!references.length) return h('p', { class: 'muted' }, '아직 없음');
-  const sites = [...new Set(references.map((r) => r.site))];
-  return sites.map((site) => h('div', { class: 'reference-site-group' },
-    h('h5', {}, site),
-    h('ul', { class: 'reference-list' }, references.filter((r) => r.site === site).map((ref) => h('li', {},
-      h('a', { href: ref.url, target: '_blank', rel: 'noopener noreferrer' }, `${ref.title} ↗`)))),
-  ));
-}
-
 export function mount(root, ctx) {
   const credits = ctx.creditsData;
-  const references = credits.references || [];
-  const knownKeys = REFERENCE_CATEGORIES.map((c) => c.key);
-  const otherReferences = references.filter((r) => !knownKeys.includes(r.category));
 
   root.append(
     h('header', { class: 'info-header' },
@@ -59,15 +39,12 @@ export function mount(root, ctx) {
       // 장구 키음 (SPEC 4.6): credits.json의 keysounds (객체 하나 또는 목록)
       h('section', { class: 'info-section' }, h('h3', {}, '장구 키음'),
         genericList(Array.isArray(credits.keysounds) ? credits.keysounds : (credits.keysounds ? [credits.keysounds] : []))),
+      // 참고 자료는 출처 화면(sources.js)에 모았다 (SPEC 5장)
       h('section', { class: 'info-section' },
         h('h3', {}, '참고 자료'),
-        REFERENCE_CATEGORIES.map(({ key, title }) => h('div', { class: 'reference-category' },
-          h('h4', {}, title),
-          referencesBySite(references.filter((r) => r.category === key)),
-        )),
-        otherReferences.length
-          ? h('div', { class: 'reference-category' }, h('h4', {}, '기타'), referencesBySite(otherReferences))
-          : null,
+        h('p', {}, '참고 자료는 ',
+          h('button', { type: 'button', class: 'btn btn-small', onClick: () => ctx.go('sources') }, '출처'),
+          ' 메뉴에서 볼 수 있습니다.'),
       ),
       h('section', { class: 'info-section' },
         h('h3', {}, 'AI 활용'),

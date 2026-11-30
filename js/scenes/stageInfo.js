@@ -1,6 +1,6 @@
 // 지역 설명 화면 (SPEC 2.3)
-// stages.json의 info를 정해진 순서로 표시하고, 그 아래에 영상의 공연·연주자 정보와
-// credits.json의 참고 자료(stageIds에 이 스테이지가 들어 있는 것)를 보여 준다.
+// stages.json의 info를 정해진 순서로 표시하고, 그 아래에 영상의 공연·연주자 정보를 보여 준다.
+// (참고 자료는 지도 메뉴의 [출처] 화면에 모음. referenceLinks는 악기 탭과 출처 화면이 쓴다)
 // 문구는 데이터 파일 그대로 쓰며, verify·notes는 표시하지 않는다.
 
 import { h, PLACEHOLDER } from '../util/dom.js';
@@ -59,8 +59,6 @@ export function mount(root, ctx, { stageId, openDifficulty = false }) {
   const youtube = stage.song?.youtube;
   const canPlay = Boolean(youtube && youtube.videoId);
   const playLabel = ctx.editorMode ? '녹화 시작' : '플레이';
-  const stageReferences = (ctx.creditsData.references || [])
-    .filter((ref) => (ref.stageIds || []).includes(stage.id));
 
   // [플레이] → 난이도 선택 → 플레이 (SPEC 2.2). 녹화 모드는 난이도 없이 바로 시작.
   let difficultyDialog = null;
@@ -111,10 +109,7 @@ export function mount(root, ctx, { stageId, openDifficulty = false }) {
         h('h2', { class: 'info-block-title' }, '영상 정보'),
         recordingDetails(recording),
       ),
-      h('section', { class: 'info-block info-references' },
-        h('h2', { class: 'info-block-title' }, '참고 자료'),
-        referenceLinks(stageReferences),
-      ),
+      // 참고 자료는 지도 메뉴의 [출처] 화면에 모은다 (SPEC 2.3, 5장)
     ),
   );
 

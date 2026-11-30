@@ -17,3 +17,6 @@ Desktop.ini
 
 # 녹화 모드에서 내려받은 박자 기록(필요하면 data/charts/로 옮겨서 올림)
 *-beats.json
+
+# 채팅에서 만든 로컬 백업 (GitHub에 올리지 않음)
+_backup/

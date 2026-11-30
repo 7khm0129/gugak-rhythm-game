@@ -193,6 +193,7 @@ export function mount(root, ctx) {
     h('nav', { class: 'map-menu' },
       h('button', { type: 'button', class: 'btn', onClick: () => openSettingsPanel(document.body, ctx, { fixed: true }) }, '설정'),
       h('button', { type: 'button', class: 'btn', onClick: () => ctx.go('credits') }, '크레딧'),
+      h('button', { type: 'button', class: 'btn', onClick: () => ctx.go('sources') }, '출처'),
     ),
     h('div', { class: 'tab-bar', role: 'tablist' }, tabButtons.map, tabButtons.instruments),
   );

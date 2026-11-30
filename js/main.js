@@ -9,6 +9,7 @@ import * as stageInfoScene from './scenes/stageInfo.js';
 import * as playScene from './scenes/play.js';
 import * as resultScene from './scenes/result.js';
 import * as creditsScene from './scenes/credits.js';
+import * as sourcesScene from './scenes/sources.js';
 
 const SCENES = {
   map: mapScene,
@@ -16,6 +17,7 @@ const SCENES = {
   play: playScene,
   result: resultScene,
   credits: creditsScene,
+  sources: sourcesScene,   // 출처 (SPEC 5장)
 };
 
 const appRoot = document.getElementById('app');

@@ -156,6 +156,12 @@ h1, h2, h3, h4 { line-height: 1.3; margin: 0 0 .4em; }
 .reference-category h4 { color: var(--ink); }
 .reference-site-group { margin: 8px 0 12px; }
 .reference-site-group h5 { margin: 0 0 4px; color: var(--muted); font-size: .9rem; }
+/* 출처 화면 (SPEC 5장) */
+.source-song { margin: 10px 0 4px; padding-left: 10px; border-left: 2px solid var(--line); }
+.source-song-title { color: var(--accent); font-size: .95rem; margin: 0 0 4px; }
+.source-details { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0 0 8px; }
+.source-details dt { color: var(--muted); }
+.source-details dd { margin: 0; overflow-wrap: anywhere; }
 
 /* ---------- 지도 화면 탭 ---------- */
 .tab-bar { flex-basis: 100%; display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 8px; }
