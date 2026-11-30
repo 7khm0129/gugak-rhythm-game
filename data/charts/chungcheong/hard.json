@@ -1,6 +1,6 @@
 {
  "stageId": "chungcheong",
- "version": 4,
+ "version": 5,
  "offsetMs": 0,
  "difficulty": "어려움",
  "timing": [
@@ -61,17 +61,19 @@
    "t": 3.667,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 3.847,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 4.028,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 4.208,
@@ -115,17 +117,19 @@
    "t": 5.831,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 6.011,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 6.191,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 6.552,
@@ -172,17 +176,19 @@
    "t": 7.994,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 8.174,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 8.354,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 8.715,
@@ -221,17 +227,19 @@
    "t": 10.157,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 10.337,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 10.518,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 10.698,
@@ -278,17 +286,19 @@
    "t": 12.321,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 12.501,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 12.681,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 13.042,
@@ -327,17 +337,19 @@
    "t": 14.484,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 14.664,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 14.844,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 15.025,
@@ -384,17 +396,19 @@
    "t": 16.647,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 16.827,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 17.008,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 17.188,
@@ -449,17 +463,19 @@
    "t": 18.811,
    "lane": 3,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 18.991,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 19.171,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 19.456,
@@ -502,17 +518,19 @@
    "t": 20.913,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 21.095,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 21.277,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 21.46,
@@ -561,12 +579,13 @@
    "t": 23.099,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 23.281,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 23.645,
@@ -619,17 +638,19 @@
    "t": 25.285,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 25.467,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 25.649,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 26.013,
@@ -673,12 +694,13 @@
    "t": 27.471,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 27.653,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 28.017,
@@ -721,17 +743,19 @@
    "t": 29.656,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 29.839,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 30.021,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 30.203,
@@ -775,17 +799,19 @@
    "t": 31.842,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 32.024,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 32.206,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 32.389,
@@ -832,17 +858,19 @@
    "t": 34.028,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 34.21,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 34.392,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 34.574,
@@ -886,17 +914,19 @@
    "t": 36.214,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 36.396,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 36.578,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 36.924,
@@ -943,17 +973,19 @@
    "t": 38.358,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 38.538,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 38.717,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 38.896,
@@ -1007,17 +1039,19 @@
    "t": 40.51,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 40.689,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 40.869,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 41.048,
@@ -1069,17 +1103,19 @@
    "t": 42.662,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 42.841,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 43.02,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 43.2,
@@ -1123,17 +1159,19 @@
    "t": 44.814,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 44.993,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 45.172,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 45.351,
@@ -1180,17 +1218,19 @@
    "t": 46.965,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 47.145,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 47.324,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 47.503,
@@ -1234,17 +1274,19 @@
    "t": 49.117,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 49.296,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 49.476,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 49.655,
@@ -1296,17 +1338,19 @@
    "t": 51.269,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 51.448,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 51.627,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 51.986,
@@ -1350,17 +1394,19 @@
    "t": 53.42,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 53.6,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 53.779,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 53.958,
@@ -1407,17 +1453,19 @@
    "t": 55.65,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 55.835,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 56.02,
    "lane": 5,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 56.204,
@@ -1456,17 +1504,19 @@
    "t": 57.866,
    "lane": 5,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 58.051,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 58.236,
    "lane": 4,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   },
   {
    "t": 58.42,
@@ -1529,12 +1579,13 @@
    "t": 60.083,
    "lane": 4,
    "type": "tap",
-   "sound": "deoreoreo"
+   "sound": "deo"
   },
   {
    "t": 60.267,
    "lane": 3,
-   "type": "tap"
+   "type": "tap",
+   "sound": "deo"
   }
  ],
  "meta": {
@@ -1546,6 +1597,6 @@
   "jangdan": "굿거리(덩·기덕·쿵·더러러러·쿵·기덕·쿵·더러러러)",
   "lanes": "덩=양손(A+'), 쿵=왼손(A S D), 덕·기덕·더러러러=오른손(L ; '), 더러러러는 오른손 두 레인 번갈아 연타",
   "rule": "장단 전체 + 노래 + 다른 악기(저음·고음역) 소리",
-  "sound": "장단 노트에만 키음(sound: deong·kung·deok·gideok·deoreoreo), 같은 시각 노트 하나에만 붙음"
+  "sound": "장단 노트에만 키음(sound: deong·kung·deok·deo·gideok). 더러러러는 연타 하나마다 \"더\"(deo). 같은 시각 노트 하나에만 붙음"
  }
 }

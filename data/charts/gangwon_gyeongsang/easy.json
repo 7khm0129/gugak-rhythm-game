@@ -1,6 +1,6 @@
 {
  "stageId": "gangwon_gyeongsang",
- "version": 4,
+ "version": 5,
  "offsetMs": 0,
  "difficulty": "쉬움",
  "timing": [
@@ -670,6 +670,6 @@
   "jangdan": "굿거리(0~80.5초) → 자진모리(80.5초~, 소리가 커지는 구간은 8타형)",
   "lanes": "덩=양손(A+'), 쿵=왼손(A S D), 덕·기덕·더러러러=오른손(L ; '), 더러러러는 오른손 두 레인 번갈아 연타",
   "rule": "장단의 박머리 타점만(+긴 소리 롱노트 조금)",
-  "sound": "장단 노트에만 키음(sound: deong·kung·deok·gideok·deoreoreo), 같은 시각 노트 하나에만 붙음"
+  "sound": "장단 노트에만 키음(sound: deong·kung·deok·deo·gideok). 더러러러는 연타 하나마다 \"더\"(deo). 같은 시각 노트 하나에만 붙음"
  }
 }
